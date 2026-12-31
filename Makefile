@@ -22,7 +22,7 @@ lint:
 	$(PY) -m mypy ingestion
 
 format:
-	$(PY) -m ruff check --fix .
+	$(PY) -m ruff check --fix --exit-zero .
 	$(PY) -m ruff format .
 
 test:
