@@ -2,7 +2,7 @@
 
 A voice assistant that answers questions about Indian government schemes in Hindi, Marathi and English, and shows the source for every answer.
 
-> Early development. So far it can collect scheme information from the Press Information Bureau (PIB) and read scheme PDFs.
+> Early development. So far it can collect scheme documents, read them, and find the passages that match a question. It does not write answers yet.
 
 ## Setup
 
@@ -36,6 +36,18 @@ docker compose -f infra/docker-compose.yml run --rm ingestion \
 ```
 
 The text inside Hindi and Marathi PDFs is often wrong even when the page looks right, so words are read with OCR (Tesseract). OCR makes mistakes with numbers, so each number is compared with the one stored in the PDF. Numbers that cannot be settled are listed under `needs_review` for that page in `data/processed/pdf/`.
+
+## Search
+
+List the documents to index in `ingestion/documents.toml`, then:
+
+```
+make up
+.venv/bin/python -m ingestion.index
+.venv/bin/python -m backend.rag_service.retrieval "How much does PM-KISAN pay?"
+```
+
+Questions and documents can be in different languages. The first run downloads the BGE-M3 embedding model (0.57 GB, int8) and embeds every chunk on the CPU. Later runs only embed what changed.
 
 ## Layout
 
