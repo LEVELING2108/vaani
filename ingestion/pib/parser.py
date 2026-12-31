@@ -7,12 +7,12 @@ from datetime import datetime, timedelta, timezone
 from bs4 import BeautifulSoup, Tag
 from bs4.element import NavigableString
 
+from ingestion.pib.language import detect_language
 from ingestion.pib.models import Language, Release
 
 IST = timezone(timedelta(hours=5, minutes=30))
 RELEASE_URL = "https://www.pib.gov.in/PressReleasePage.aspx?PRID={release_id}"
 
-LANGUAGE_CODES: dict[str, Language] = {"en": "en", "hi": "hi", "mr": "mr"}
 LANGUAGE_LABELS: dict[str, Language] = {
     "English": "en",
     "Hindi": "hi",
@@ -44,15 +44,14 @@ def parse_release(html: str, release_id: int) -> Release:
     if shown_id is None or int(shown_id.group()) != release_id:
         raise ReleaseParseError(f"release {release_id}: page shows a different release id")
 
-    lang_attribute = str(soup.html.get("lang", "")) if soup.html else ""
-    language = LANGUAGE_CODES.get(lang_attribute)
-    if language is None:
-        raise ReleaseParseError(f"release {release_id}: unsupported language {lang_attribute!r}")
-
     title = _text_of(soup, "Titleh2")
     text = _body_text(body)
     if not title or not text:
         raise ReleaseParseError(f"release {release_id}: empty title or text")
+
+    language = detect_language(text)
+    if language is None:
+        raise ReleaseParseError(f"release {release_id}: not in English, Hindi or Marathi")
 
     return Release(
         release_id=release_id,

@@ -9,11 +9,14 @@ HINDI_BODY = """
 <p><strong>एमजी/आरपीएम/केसी/<span>डीए</span></strong></p>
 """
 
+MARATHI_BODY = "<p>या योजनेअंतर्गत दरवर्षी 6,000 रुपये दिले जातात आणि ही केंद्र सरकारची योजना आहे.</p>"
+ENGLISH_BODY = "<p>Eligible farmer families receive Rs 6,000 every year.</p>"
+
 
 def release_page(
     body: str = HINDI_BODY,
     release_id: int = 101,
-    lang: str = "hi",
+    html_lang: str = "en",
     date: str = "प्रविष्टि तिथि:\n   22 JUL 2025 6:06PM by PIB Delhi",
     title: str = "पीएम-किसान के पात्रता मानदंड",
     links: str = (
@@ -22,7 +25,7 @@ def release_page(
         '<a href="https://pib.gov.in/PressReleasePage.aspx?PRID=103"> Marathi </a>'
     ),
 ) -> str:
-    return f"""<html lang="{lang}"><body>
+    return f"""<html lang="{html_lang}"><body>
     <div id="MinistryName">कृषि एवं किसान कल्याण मंत्रालय</div>
     <h1 id="Titleh2">{title}</h1>
     <div id="PrDateTime">{date}</div>

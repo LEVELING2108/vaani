@@ -1,11 +1,15 @@
 import pytest
 
 from ingestion.pib.parser import ReleaseParseError, clean_line, parse_release
-from ingestion.pib.tests.pages import MISSING_PAGE, release_page
+from ingestion.pib.tests.pages import ENGLISH_BODY, MARATHI_BODY, MISSING_PAGE, release_page
+
+INTRO = "यह योजना किसानों के लिए है।"
 
 
 def body_text(body: str) -> str:
-    return parse_release(release_page(body=body), 101).text
+    """Text of a body, after an opening line that makes the language clear."""
+    text = parse_release(release_page(body=f"<p>{INTRO}</p>{body}"), 101).text
+    return text.removeprefix(f"{INTRO}\n")
 
 
 def test_reads_all_fields() -> None:
@@ -17,6 +21,17 @@ def test_reads_all_fields() -> None:
     assert release.ministry == "कृषि एवं किसान कल्याण मंत्रालय"
     assert release.published_at.isoformat() == "2025-07-22T18:06:00+05:30"
     assert release.source_url.endswith("PRID=101")
+
+
+@pytest.mark.parametrize(
+    ("body", "html_lang", "expected"),
+    [(MARATHI_BODY, "en", "mr"), (MARATHI_BODY, "hi", "mr"), (ENGLISH_BODY, "hi", "en")],
+)
+def test_language_comes_from_the_text_not_the_html_label(
+    body: str, html_lang: str, expected: str
+) -> None:
+    page = release_page(body=body, html_lang=html_lang)
+    assert parse_release(page, 101).language == expected
 
 
 def test_keeps_numbers_and_drops_the_footer() -> None:
@@ -72,7 +87,7 @@ def test_clean_line_keeps_joiners_that_marathi_spelling_needs() -> None:
     [
         (MISSING_PAGE, "no release body"),
         (release_page(release_id=555), "different release id"),
-        (release_page(lang="ur"), "unsupported language"),
+        (release_page(body="<p>یہ اسکیم کسانوں کے لیے ہے۔</p>"), "not in English"),
         (release_page(date="Posted On:"), "no publication date"),
         (release_page(body="<p>*****</p>"), "empty title or text"),
     ],
