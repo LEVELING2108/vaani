@@ -8,21 +8,25 @@ endif
 
 COMPOSE := docker compose -f infra/docker-compose.yml
 
-.PHONY: install lint format up down
+.PHONY: install lint format test up down
 
 install:
 	$(BASE_PYTHON) -m venv .venv
 	$(PY) -m pip install --upgrade pip
-	$(PY) -m pip install --group dev
+	$(PY) -m pip install --group dev --group ingestion
 	$(PY) -m pre_commit install
 
 lint:
 	$(PY) -m ruff check .
 	$(PY) -m ruff format --check .
+	$(PY) -m mypy ingestion
 
 format:
 	$(PY) -m ruff check --fix .
 	$(PY) -m ruff format .
+
+test:
+	$(PY) -m pytest
 
 up:
 	$(COMPOSE) up -d --wait

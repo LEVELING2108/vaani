@@ -32,7 +32,8 @@ Qdrant's dashboard is then at http://localhost:6333/dashboard.
 | Command | What it does |
 | --- | --- |
 | `make install` | Create the virtual environment and git hooks |
-| `make lint` | Check style and formatting |
+| `make lint` | Check style, formatting and types |
+| `make test` | Run the tests |
 | `make format` | Fix style and formatting |
 | `make up` / `make down` | Start or stop local services |
 
