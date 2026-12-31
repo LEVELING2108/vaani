@@ -1,0 +1,19 @@
+name: vaani
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    ports:
+      # localhost only: there is no API key in local development
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      # the image ships without curl
+      test: ["CMD", "bash", "-c", ":> /dev/tcp/127.0.0.1/6333"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  qdrant_data:
