@@ -15,5 +15,14 @@ services:
       timeout: 3s
       retries: 10
 
+  # started only on demand: docker compose run --rm ingestion <command>
+  ingestion:
+    build:
+      context: ..
+      dockerfile: ingestion/Dockerfile
+    profiles: [tools]
+    volumes:
+      - ../data:/app/data
+
 volumes:
   qdrant_data:

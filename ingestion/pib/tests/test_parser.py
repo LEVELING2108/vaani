@@ -1,7 +1,8 @@
 import pytest
 
-from ingestion.pib.parser import ReleaseParseError, clean_line, parse_release
+from ingestion.pib.parser import ReleaseParseError, parse_release
 from ingestion.pib.tests.pages import ENGLISH_BODY, MARATHI_BODY, MISSING_PAGE, release_page
+from ingestion.text import clean_line
 
 INTRO = "यह योजना किसानों के लिए है।"
 
