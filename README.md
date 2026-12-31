@@ -2,7 +2,7 @@
 
 A voice assistant that answers questions about Indian government schemes in Hindi, Marathi and English, and shows the source for every answer.
 
-> Early development. So far it can collect scheme information from the Press Information Bureau (PIB).
+> Early development. So far it can collect scheme information from the Press Information Bureau (PIB) and read scheme PDFs.
 
 ## Setup
 
@@ -25,6 +25,17 @@ Qdrant's dashboard is then at http://localhost:6333/dashboard.
 On Windows, use `.venv/Scripts/python.exe`. The numbers are the `PRID` in a PIB release link. For each one, the command also finds the Hindi, Marathi and English versions, and saves clean text with its source link and date in `data/processed/pib/`.
 
 It waits two seconds before each request, never downloads the same page twice, and stops if the site refuses access. PIB allows its material to be reproduced free of charge if the source is credited, see its [copyright policy](https://pib.gov.in/Content/102_2_Copyright-Policy.aspx).
+
+## Read PDFs
+
+Put the files in `data/raw/pdf/`, then:
+
+```
+docker compose -f infra/docker-compose.yml run --rm ingestion \
+    python -m ingestion.pdf data/raw/pdf/file.pdf --language mr
+```
+
+The text inside Hindi and Marathi PDFs is often wrong even when the page looks right, so words are read with OCR (Tesseract). OCR makes mistakes with numbers, so each number is compared with the one stored in the PDF. Numbers that cannot be settled are listed under `needs_review` for that page in `data/processed/pdf/`.
 
 ## Layout
 
@@ -49,4 +60,4 @@ It waits two seconds before each request, never downloads the same page twice, a
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Reading PDFs uses PyMuPDF, which has its own licence (AGPL-3.0 or commercial).
