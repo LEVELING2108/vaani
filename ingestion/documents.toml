@@ -1,0 +1,96 @@
+# Every document in the search index. Press releases carry their own title and link.
+
+[[document]]
+id = "pmkisan-guidelines-hi"
+file = "pdf/hi_pmkisan.json"
+scheme = "PM-KISAN"
+title = "प्रधानमंत्री किसान सम्मान निधि (PM-KISAN)"
+source_url = "https://pmkisan.gov.in/Documents/प्रधानमंत्री किसान सम्मान निधि.pdf"
+
+[[document]]
+id = "pmkisan-22nd-instalment-hi"
+file = "pdf/hi_pib_pmkisan.json"
+scheme = "PM-KISAN"
+title = "प्रधानमंत्री किसान सम्मान निधि की 22वीं किस्त"
+source_url = "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/mar/doc2026319830101.pdf"
+
+[[document]]
+id = "pmfby-2025-hi"
+file = "pdf/hi_pib_pmfby25.json"
+scheme = "PMFBY"
+title = "अन्नदाताओं का सशक्तिकरण: प्रधानमंत्री फसल बीमा योजना"
+source_url = "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/aug/doc2025811604601.pdf"
+
+[[document]]
+id = "pmfby-2026-hi"
+file = "pdf/hi_pib_pmfby26.json"
+scheme = "PMFBY"
+title = "प्रधानमंत्री फसल बीमा योजना: हर किसान के लिए किफायती फसल बीमा"
+source_url = "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc_9737_20260830_09583001.pdf"
+
+[[document]]
+id = "pmayg-hi"
+file = "pdf/hi_pib_pmayg.json"
+scheme = "PMAY-G"
+title = "प्रधानमंत्री आवास योजना-ग्रामीण: सभी के लिए आवास"
+source_url = "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/sep/doc2025924644901.pdf"
+
+[[document]]
+id = "special-assistance-criteria-mr"
+file = "pdf/mr_gad_a.json"
+scheme = "Special assistance pensions, Maharashtra"
+title = "विशेष सहाय्य योजनेच्या निकषात सुधारणा करण्याबाबत"
+source_url = "https://cdn.s3waas.gov.in/s35e388103a391daabe3de1d76a6739ccd/uploads/2026/04/17774602576335.pdf"
+
+[[document]]
+id = "special-assistance-increase-mr"
+file = "pdf/mr_gad_c.json"
+scheme = "Special assistance pensions, Maharashtra"
+title = "संजय गांधी निराधार अनुदान योजना व श्रावणबाळ सेवा राज्य निवृत्तीवेतन योजनेंतर्गत अर्थसहाय्यात वाढ करण्याबाबत"
+source_url = "https://cdn.s3waas.gov.in/s3ffeabd223de0d4eacb9a3e6e53e5448d/uploads/2025/03/2025032045.pdf"
+
+[[document]]
+id = "family-benefit-mr"
+file = "pdf/mr_gad_b.json"
+scheme = "National Family Benefit Scheme"
+title = "राष्ट्रीय कुटुंब लाभ योजनेअंतर्गत लाभ मंजूर करण्याबाबत"
+source_url = "https://cdn.s3waas.gov.in/s35e388103a391daabe3de1d76a6739ccd/uploads/2026/04/17774602586995.pdf"
+
+[[document]]
+id = "farm-pond-mr"
+file = "pdf/mr_farmpond.json"
+scheme = "Group farm pond, Maharashtra"
+title = "नानाजी देशमुख कृषि संजीवनी प्रकल्प: सामूहिक शेततळे मार्गदर्शक सूचना"
+source_url = "https://mahapocra.gov.in/documents/Group_Farm_Pond_Guidelines.pdf"
+
+[[document]]
+id = "micro-irrigation-mr"
+file = "pdf/mr_microirrig.json"
+scheme = "Micro irrigation, Maharashtra"
+title = "नानाजी देशमुख कृषि संजीवनी प्रकल्प: सूक्ष्म सिंचन मार्गदर्शक सूचना"
+source_url = "https://mahapocra.gov.in/documents/Micro_Irrigation_Guideline_NDKSP.pdf"
+
+[[document]]
+id = "pib-2010184"
+file = "pib/2010184.json"
+scheme = "PM-KISAN"
+
+[[document]]
+id = "pib-2010304"
+file = "pib/2010304.json"
+scheme = "PM-KISAN"
+
+[[document]]
+id = "pib-2010353"
+file = "pib/2010353.json"
+scheme = "PM-KISAN"
+
+[[document]]
+id = "pib-2146932"
+file = "pib/2146932.json"
+scheme = "PM-KISAN"
+
+[[document]]
+id = "pib-2147017"
+file = "pib/2147017.json"
+scheme = "PM-KISAN"

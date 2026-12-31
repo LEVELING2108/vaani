@@ -1,0 +1,33 @@
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict
+
+
+class Chunk(BaseModel):
+    """A passage of a document, with everything needed to cite it."""
+
+    model_config = ConfigDict(frozen=True)
+
+    id: str
+    document_id: str
+    title: str
+    scheme: str
+    language: Literal["en", "hi", "mr"]
+    source_url: str
+    first_page: int
+    last_page: int
+    text: str
+    # numbers on these pages that could not be checked against the PDF
+    numbers_to_review: int = 0
+
+    @property
+    def search_text(self) -> str:
+        """The passage with its title, since a passage alone may not name its scheme."""
+        return f"{self.title}\n{self.text}"
+
+
+class SearchResult(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    chunk: Chunk
+    score: float

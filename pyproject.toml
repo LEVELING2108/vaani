@@ -20,6 +20,14 @@ dev = [
     "ruff==0.17.8",
 ]
 
+retrieval = [
+    "huggingface-hub>=1.0,<2",
+    "numpy>=2.0,<3",
+    "onnxruntime>=1.20,<2",
+    "qdrant-client>=1.21,<2",
+    "tokenizers>=0.22,<1",
+]
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"
@@ -37,4 +45,4 @@ untyped_calls_exclude = ["pymupdf"]
 [tool.pytest.ini_options]
 addopts = "-ra --strict-markers"
 pythonpath = ["."]
-testpaths = ["ingestion"]
+testpaths = ["backend", "ingestion"]
