@@ -25,6 +25,60 @@ SPELLING_VARIANTS = str.maketrans(
         **dict(zip("०१२३४५६७८९", "0123456789", strict=True)),
     }
 )
+# IDF normally makes common words harmless. Most documents here are Hindi or Marathi, so
+# English words such as "the" look rare and would pull in any English page.
+ENGLISH_COMMON_WORDS = frozenset(
+    [
+        "a",
+        "an",
+        "and",
+        "are",
+        "as",
+        "at",
+        "be",
+        "by",
+        "can",
+        "do",
+        "does",
+        "for",
+        "from",
+        "get",
+        "give",
+        "given",
+        "has",
+        "have",
+        "how",
+        "i",
+        "in",
+        "is",
+        "it",
+        "many",
+        "much",
+        "my",
+        "need",
+        "needed",
+        "of",
+        "on",
+        "or",
+        "that",
+        "the",
+        "their",
+        "there",
+        "they",
+        "this",
+        "to",
+        "was",
+        "what",
+        "when",
+        "where",
+        "which",
+        "who",
+        "will",
+        "with",
+        "you",
+        "your",
+    ]  # noqa: SIM905
+)
 
 
 @dataclass(frozen=True)
@@ -37,7 +91,7 @@ def tokenize(text: str) -> list[str]:
     text = unicodedata.normalize("NFD", text).translate(SPELLING_VARIANTS)
     text = unicodedata.normalize("NFC", text).lower()
     text = re.sub(r"(?<=\d),(?=\d)", "", text)  # 6,000 and 6000 are the same number
-    return WORD.findall(text)
+    return [word for word in WORD.findall(text) if word not in ENGLISH_COMMON_WORDS]
 
 
 def document_vector(tokens: list[str], average_length: float) -> KeywordVector:

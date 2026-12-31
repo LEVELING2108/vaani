@@ -22,6 +22,10 @@ def test_spelling_variants_match(one: str, other: str) -> None:
     assert tokenize(one) == tokenize(other)
 
 
+def test_common_english_words_are_ignored() -> None:
+    assert tokenize("Which documents are needed for the scheme?") == ["documents", "scheme"]
+
+
 def test_repeated_words_weigh_more_but_less_each_time() -> None:
     def weight(count: int) -> float:
         return document_vector(["किसान"] * count, average_length=count).values[0]
