@@ -1,7 +1,6 @@
 """Turns the HTML of a PIB release page into a Release."""
 
 import re
-import unicodedata
 from datetime import datetime, timedelta, timezone
 
 from bs4 import BeautifulSoup, Tag
@@ -9,6 +8,7 @@ from bs4.element import NavigableString
 
 from ingestion.pib.language import detect_language
 from ingestion.pib.models import Language, Release
+from ingestion.text import clean_line
 
 IST = timezone(timedelta(hours=5, minutes=30))
 RELEASE_URL = "https://www.pib.gov.in/PressReleasePage.aspx?PRID={release_id}"
@@ -23,9 +23,6 @@ LANGUAGE_LABELS: dict[str, Language] = {
 
 BLOCK_TAGS = ["p", "div", "li", "ul", "ol", "table", "tr", "h1", "h2", "h3", "h4", "h5", "h6"]
 DATE_PATTERN = re.compile(r"\d{1,2} [A-Z]{3} \d{4} \d{1,2}:\d{2}[AP]M")
-# zero width space, byte order mark and soft hyphen. The zero width joiners stay,
-# because Hindi and Marathi spelling uses them.
-INVISIBLE = re.compile("[\u200b\ufeff\u00ad]")
 
 
 class ReleaseParseError(ValueError):
@@ -64,12 +61,6 @@ def parse_release(html: str, release_id: int) -> Release:
         translations=_translations(soup),
         source_url=RELEASE_URL.format(release_id=release_id),
     )
-
-
-def clean_line(text: str) -> str:
-    """Normalise Unicode, drop invisible characters and collapse whitespace."""
-    text = INVISIBLE.sub("", unicodedata.normalize("NFC", text))
-    return re.sub(r"\s+", " ", text).strip()
 
 
 def _text_of(soup: BeautifulSoup, element_id: str) -> str | None:
