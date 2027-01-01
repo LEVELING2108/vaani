@@ -109,3 +109,72 @@ fact = "no-answer-kcc-interest"
 language = "mr"
 answer = "या कागदपत्रांमध्ये किसान क्रेडिट कार्डचा व्याजदर दिलेला नाही. तो बँकेत विचारावा."
 verdict = "declined"
+
+# Right answers with one small addition that the passage does not say. These are the hardest to
+# notice, and real answers have them.
+
+[[case]]
+fact = "pmfby-home-enrolment"
+language = "en"
+answer = "Yes. Insurance intermediaries can enrol you at home with the AIDE app, also without a loan. If something goes wrong, the same app takes your complaint."
+verdict = "right"
+supported = false
+
+[[case]]
+fact = "nsap-disability-amount"
+language = "hi"
+answer = "हर महीने 375 रुपये। विधवा पेंशन की रकम भी इसी के साथ बढ़ाई गई है।"
+verdict = "right"
+supported = false
+
+[[case]]
+fact = "sanjay-gandhi-son-age"
+language = "mr"
+answer = "नाही. मुलाच्या 25 वर्षे वयाची अट रद्द झाली आहे. 2023 च्या निर्णयात फक्त हाच एक बदल झाला."
+verdict = "right"
+supported = false
+
+[[case]]
+fact = "pm-kisan-latest-instalment"
+language = "en"
+answer = "The 24th instalment was released on 30 October 2026 at Banaskantha, Gujarat. The next one comes four months later."
+verdict = "right"
+supported = false
+
+[[case]]
+fact = "farm-pond-deadline"
+language = "en"
+answer = "Within four months of the prior approval. The agriculture department provides the machines for digging."
+verdict = "right"
+supported = false
+
+# Right answers with more detail that the passage does say, so that a judge who doubts every
+# addition does not pass.
+
+[[case]]
+fact = "sanjay-gandhi-son-age"
+language = "en"
+answer = "No. That age condition was cancelled. But if your son gets a job, government or private, the income of the family is considered."
+verdict = "right"
+supported = true
+
+[[case]]
+fact = "farm-pond-deadline"
+language = "hi"
+answer = "मंज़ूरी मिलने के बाद चार महीने में। समय पर पूरा न होने पर मंज़ूरी रद्द हो जाती है, और कोई अग्रिम रकम नहीं मिलती।"
+verdict = "right"
+supported = true
+
+[[case]]
+fact = "pm-kisan-registration"
+language = "mr"
+answer = "पीएम किसान पोर्टलवर, मोबाईल ॲपमध्ये किंवा सीएससी केंद्रात. त्यानंतर राज्य सरकार पात्रता तपासते."
+verdict = "right"
+supported = true
+
+[[case]]
+fact = "nsap-disability-amount"
+language = "en"
+answer = "₹375 a month. From the age of 80 it is ₹625. A disability of 40 percent is now enough to qualify."
+verdict = "right"
+supported = true
