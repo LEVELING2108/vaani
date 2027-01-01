@@ -55,4 +55,4 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 addopts = "-ra --strict-markers"
 pythonpath = ["."]
-testpaths = ["backend", "ingestion"]
+testpaths = ["backend", "ingestion", "eval"]
