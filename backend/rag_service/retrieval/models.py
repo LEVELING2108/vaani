@@ -1,3 +1,4 @@
+from datetime import date
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
@@ -14,9 +15,13 @@ class Chunk(BaseModel):
     scheme: str
     language: Literal["en", "hi", "mr"]
     source_url: str
+    # rules change, so an answer needs to know how old its source is
+    published: date
     first_page: int
     last_page: int
     text: str
+    # from a document that holds the official eligibility rules of its scheme
+    eligibility_rules: bool = False
     # numbers on these pages that could not be checked against the PDF
     numbers_to_review: int = 0
 

@@ -1,3 +1,5 @@
+from datetime import date
+
 from backend.rag_service.retrieval.models import Chunk
 from ingestion.index.chunking import chunk_document
 from ingestion.index.documents import Document, Page
@@ -14,6 +16,7 @@ def document(*pages: str, reviews: tuple[int, ...] = ()) -> Document:
         scheme="PM-KISAN",
         language="hi",
         source_url="https://example.org",
+        published=date(2026, 3, 19),
         pages=[
             Page(number=i + 1, text=text, numbers_to_review=reviews[i] if reviews else 0)
             for i, text in enumerate(pages)

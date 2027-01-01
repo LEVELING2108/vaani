@@ -31,6 +31,7 @@ def chunk(text: str, language: str = "en") -> Chunk:
             "scheme": "Test",
             "language": language,
             "source_url": "https://example.org",
+            "published": "2026-03-27",
             "first_page": 1,
             "last_page": 1,
             "text": text,
@@ -86,3 +87,45 @@ def test_replacing_removes_chunks_that_are_gone(store: ChunkStore) -> None:
     fill(store, CHUNKS[:1])
 
     assert store.count() == 1
+
+
+def test_english_scheme_name_finds_a_document_in_another_language() -> None:
+    store = ChunkStore(QdrantClient(":memory:"), FakeEmbedder())
+    hindi = CHUNKS[2].model_copy(update={"scheme": "Sanjay Gandhi pension"})
+    fill(store, [CHUNKS[0], CHUNKS[1], hindi])
+
+    results = store.search("Sanjay Gandhi", mode="keyword")
+
+    assert [r.chunk.text for r in results] == [hindi.text]
+
+
+def test_one_document_cannot_fill_every_place() -> None:
+    store = ChunkStore(QdrantClient(":memory:"), FakeEmbedder())
+    long_document = [chunk(f"pension rule {number}") for number in range(6)]
+    other = chunk("crop and pension").model_copy(update={"document_id": "other"})
+    fill(store, [*long_document, other])
+
+    results = store.search("pension", limit=5)
+
+    assert [r.chunk.document_id for r in results].count("doc") == 3
+    assert "other" in {r.chunk.document_id for r in results}
+
+
+def test_eligibility_rules_of_the_scheme_are_always_added() -> None:
+    store = ChunkStore(QdrantClient(":memory:"), FakeEmbedder())
+    pensions = [
+        chunk(f"pension {n}").model_copy(update={"document_id": f"doc-{n}"}) for n in range(5)
+    ]
+    rules = chunk("government employees are excluded").model_copy(
+        update={"document_id": "rules", "eligibility_rules": True}
+    )
+    other_rules = chunk("crop rules").model_copy(
+        update={"document_id": "other", "scheme": "Other", "eligibility_rules": True}
+    )
+    fill(store, [*pensions, rules, other_rules])
+
+    results = store.search_with_rules("pension", limit=3)
+
+    assert [r.chunk.document_id for r in results].count("rules") == 1
+    assert results[-1].chunk == rules
+    assert len(results) == 4

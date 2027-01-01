@@ -1,9 +1,15 @@
 from collections.abc import AsyncIterator, Sequence
+from datetime import date
 
 from backend.rag_service.retrieval.models import Chunk, SearchResult
 
 
-def chunk(text: str, title: str = "Scheme", numbers_to_review: int = 0) -> Chunk:
+def chunk(
+    text: str,
+    title: str = "Scheme",
+    numbers_to_review: int = 0,
+    published: date = date(2026, 3, 27),
+) -> Chunk:
     return Chunk(
         id="id",
         document_id="doc",
@@ -11,6 +17,7 @@ def chunk(text: str, title: str = "Scheme", numbers_to_review: int = 0) -> Chunk
         scheme="Test",
         language="mr",
         source_url="https://example.org/doc.pdf",
+        published=published,
         first_page=2,
         last_page=3,
         text=text,
@@ -22,7 +29,7 @@ class FakeSearcher:
     def __init__(self, chunks: Sequence[Chunk]) -> None:
         self._chunks = chunks
 
-    def search(self, question: str) -> list[SearchResult]:
+    def search_with_rules(self, question: str) -> list[SearchResult]:
         return [SearchResult(chunk=chunk, score=1) for chunk in self._chunks]
 
 

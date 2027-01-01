@@ -1,6 +1,7 @@
 """Loads the documents listed in documents.toml."""
 
 import tomllib
+from datetime import date
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
@@ -26,6 +27,8 @@ class Document(BaseModel):
     scheme: str
     language: Language
     source_url: str
+    published: date
+    eligibility_rules: bool = False
     pages: list[Page]
 
 
@@ -37,6 +40,11 @@ class ManifestEntry(BaseModel):
     scheme: str
     title: str | None = None
     source_url: str | None = None
+    published: date | None = None
+    # leave out everything from this line on, such as tables of state budgets
+    stop_at: str | None = None
+    # holds the official list of who can and cannot get the benefit
+    eligibility_rules: bool = False
 
 
 def load_documents(manifest: Path, processed_dir: Path) -> list[Document]:
@@ -58,11 +66,15 @@ def _load(entry: ManifestEntry, processed_dir: Path) -> Document:
             scheme=entry.scheme,
             language=release.language,
             source_url=release.source_url,
-            pages=[Page(number=1, text=release.text)],
+            published=release.published_at.date(),
+            eligibility_rules=entry.eligibility_rules,
+            pages=[Page(number=1, text=_text_before(release.text, entry.stop_at))],
         )
 
-    if entry.title is None or entry.source_url is None:
-        raise ValueError(f"document {entry.id} needs a title and a source_url")
+    if entry.title is None or entry.source_url is None or entry.published is None:
+        raise ValueError(f"document {entry.id} needs a title, source_url and published date")
+    if entry.stop_at is not None:
+        raise ValueError(f"document {entry.id}: stop_at only works for press releases")
     pdf = PdfDocument.model_validate_json(content)
     return Document(
         id=entry.id,
@@ -70,8 +82,19 @@ def _load(entry: ManifestEntry, processed_dir: Path) -> Document:
         scheme=entry.scheme,
         language=pdf.language,
         source_url=entry.source_url,
+        published=entry.published,
+        eligibility_rules=entry.eligibility_rules,
         pages=[
             Page(number=page.number, text=page.text, numbers_to_review=len(page.needs_review))
             for page in pdf.pages
         ],
     )
+
+
+def _text_before(text: str, stop_at: str | None) -> str:
+    if stop_at is None:
+        return text
+    lines = text.split("\n")
+    if stop_at not in lines:
+        raise ValueError(f"no line is exactly {stop_at!r}")
+    return "\n".join(lines[: lines.index(stop_at)])

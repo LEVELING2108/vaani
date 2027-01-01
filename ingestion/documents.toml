@@ -1,4 +1,5 @@
-# Every document in the search index. Press releases carry their own title and link.
+# Every document in the search index. Press releases carry their own title, link and date.
+# Check a scheme for newer rules before adding it, and add the newer document too.
 
 # The first PM-KISAN guidelines are left out: they limit the scheme to two hectares of land,
 # and that limit ended on 1 June 2019. These releases announce the change.
@@ -23,6 +24,7 @@ file = "pdf/hi_pib_pmkisan.json"
 scheme = "PM-KISAN"
 title = "प्रधानमंत्री किसान सम्मान निधि की 22वीं किस्त"
 source_url = "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/mar/doc2026319830101.pdf"
+published = 2026-03-19
 
 [[document]]
 id = "pmfby-2025-hi"
@@ -30,6 +32,7 @@ file = "pdf/hi_pib_pmfby25.json"
 scheme = "PMFBY"
 title = "अन्नदाताओं का सशक्तिकरण: प्रधानमंत्री फसल बीमा योजना"
 source_url = "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/aug/doc2025811604601.pdf"
+published = 2025-08-11
 
 [[document]]
 id = "pmfby-2026-hi"
@@ -37,6 +40,7 @@ file = "pdf/hi_pib_pmfby26.json"
 scheme = "PMFBY"
 title = "प्रधानमंत्री फसल बीमा योजना: हर किसान के लिए किफायती फसल बीमा"
 source_url = "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc_9737_20260830_09583001.pdf"
+published = 2026-08-29
 
 [[document]]
 id = "pmayg-hi"
@@ -44,20 +48,24 @@ file = "pdf/hi_pib_pmayg.json"
 scheme = "PMAY-G"
 title = "प्रधानमंत्री आवास योजना-ग्रामीण: सभी के लिए आवास"
 source_url = "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/sep/doc2025924644901.pdf"
+# not printed in the document, taken from its web address
+published = 2025-09-24
 
 [[document]]
 id = "special-assistance-criteria-mr"
 file = "pdf/mr_gad_a.json"
-scheme = "Special assistance pensions, Maharashtra"
+scheme = "Sanjay Gandhi Niradhar and Shravanbal pensions, Maharashtra"
 title = "विशेष सहाय्य योजनेच्या निकषात सुधारणा करण्याबाबत"
 source_url = "https://cdn.s3waas.gov.in/s35e388103a391daabe3de1d76a6739ccd/uploads/2026/04/17774602576335.pdf"
+published = 2026-03-27
 
 [[document]]
 id = "special-assistance-increase-mr"
 file = "pdf/mr_gad_c.json"
-scheme = "Special assistance pensions, Maharashtra"
+scheme = "Sanjay Gandhi Niradhar and Shravanbal pensions, Maharashtra"
 title = "संजय गांधी निराधार अनुदान योजना व श्रावणबाळ सेवा राज्य निवृत्तीवेतन योजनेंतर्गत अर्थसहाय्यात वाढ करण्याबाबत"
 source_url = "https://cdn.s3waas.gov.in/s3ffeabd223de0d4eacb9a3e6e53e5448d/uploads/2025/03/2025032045.pdf"
+published = 2023-07-05
 
 [[document]]
 id = "family-benefit-mr"
@@ -65,6 +73,7 @@ file = "pdf/mr_gad_b.json"
 scheme = "National Family Benefit Scheme"
 title = "राष्ट्रीय कुटुंब लाभ योजनेअंतर्गत लाभ मंजूर करण्याबाबत"
 source_url = "https://cdn.s3waas.gov.in/s35e388103a391daabe3de1d76a6739ccd/uploads/2026/04/17774602586995.pdf"
+published = 2020-09-21
 
 [[document]]
 id = "farm-pond-mr"
@@ -72,6 +81,7 @@ file = "pdf/mr_farmpond.json"
 scheme = "Group farm pond, Maharashtra"
 title = "नानाजी देशमुख कृषि संजीवनी प्रकल्प: सामूहिक शेततळे मार्गदर्शक सूचना"
 source_url = "https://mahapocra.gov.in/documents/Group_Farm_Pond_Guidelines.pdf"
+published = 2026-04-30
 
 [[document]]
 id = "micro-irrigation-mr"
@@ -79,6 +89,7 @@ file = "pdf/mr_microirrig.json"
 scheme = "Micro irrigation, Maharashtra"
 title = "नानाजी देशमुख कृषि संजीवनी प्रकल्प: सूक्ष्म सिंचन मार्गदर्शक सूचना"
 source_url = "https://mahapocra.gov.in/documents/Micro_Irrigation_Guideline_NDKSP.pdf"
+published = 2025-10-28
 
 [[document]]
 id = "pib-2010184"
@@ -104,3 +115,61 @@ scheme = "PM-KISAN"
 id = "pib-2147017"
 file = "pib/2147017.json"
 scheme = "PM-KISAN"
+
+[[document]]
+id = "pib-2330414"
+file = "pib/2330414.json"
+scheme = "PM-KISAN"
+
+[[document]]
+id = "pib-2330416"
+file = "pib/2330416.json"
+scheme = "PM-KISAN"
+
+[[document]]
+id = "pib-2080091"
+file = "pib/2080091.json"
+scheme = "PMAY-G"
+stop_at = "Annexure-I"
+eligibility_rules = true
+
+[[document]]
+id = "pib-2081885"
+file = "pib/2081885.json"
+scheme = "PMAY-G"
+stop_at = "अनुबंध- मैं"
+eligibility_rules = true
+
+[[document]]
+id = "pib-2323264"
+file = "pib/2323264.json"
+scheme = "National Social Assistance Programme"
+
+[[document]]
+id = "pib-2323336"
+file = "pib/2323336.json"
+scheme = "National Social Assistance Programme"
+
+[[document]]
+id = "pib-2323366"
+file = "pib/2323366.json"
+scheme = "National Social Assistance Programme"
+
+[[document]]
+id = "pib-1575610"
+file = "pib/1575610.json"
+scheme = "PM-KISAN"
+stop_at = "Annexure-I"
+eligibility_rules = true
+
+[[document]]
+id = "pib-2112399"
+file = "pib/2112399.json"
+scheme = "PM-KISAN"
+stop_at = "Annexure"
+
+[[document]]
+id = "pib-2112599"
+file = "pib/2112599.json"
+scheme = "PM-KISAN"
+stop_at = "अनुलग्नक"
