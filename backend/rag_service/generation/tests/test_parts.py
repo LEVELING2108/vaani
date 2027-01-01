@@ -5,7 +5,7 @@ from datetime import date
 import pytest
 
 from backend.rag_service.generation.citations import cited_sources, normalise_citations
-from backend.rag_service.generation.language import question_language
+from backend.rag_service.generation.language import letter_groups, question_language
 from backend.rag_service.generation.numbers import unsupported_numbers
 from backend.rag_service.generation.prompts import build_messages
 from backend.rag_service.generation.stream import clean_stream
@@ -21,10 +21,28 @@ from backend.rag_service.generation.tests.fakes import chunk
         ("पीएम किसान योजनेत वर्षाला किती रुपये मिळतात?", "mr"),
         ("सामूहिक शेततळ्यासाठी कोण पात्र आहे?", "mr"),
         ("पासपोर्टचे नूतनीकरण कसे करायचे?", "mr"),
+        # "का" ends a yes or no question in Marathi, and means "of" in Hindi
+        ("मला घर मिळू शकेल का?", "mr"),
+        ("तुमचे कार्यालय आज बंद का होते?", "mr"),
+        ("किसान योजना का पैसा कब आएगा?", "hi"),
+        ("PM-KISAN चा पुढचा हप्ता कधी?", "mr"),
+        ("लाभार्थी सूची में नाम कैसे देखें?", "hi"),
+        ("शेततळे अनुदान अर्ज", "mr"),
+        # a question in one language about a scheme with a name in the other
+        ("मुख्यमंत्री माझी लाडकी बहीण योजना के लिए कौन पात्र है?", "hi"),
+        ("लाड़ली बहना योजनेचे पैसे कधी येतात? मला हवे आहेत", "mr"),
+        ("2026?", "en"),
     ],
 )
 def test_question_language(question: str, expected: str) -> None:
     assert question_language(question) == expected
+
+
+def test_letter_groups_do_not_depend_on_how_the_text_was_typed() -> None:
+    assert list(letter_groups("\u0938\u095c\u0915")) == list(
+        letter_groups("\u0938\u0921\u093c\u0915")
+    )
+    assert list(letter_groups("दुसर\u094d\u200dया")) == list(letter_groups("दुसर\u094dया"))
 
 
 @pytest.mark.parametrize(
