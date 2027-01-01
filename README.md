@@ -99,6 +99,27 @@ The answer is in the language of the question unless `language` is set to `en`, 
 
 The question and the passages are sent to Groq. Any OpenAI-compatible API works instead: set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_REASONING_EFFORT`.
 
+## Evaluation
+
+`eval/dataset/` has 261 questions: 87 facts, each asked in three languages, with the words in the documents that prove the answer. See its [description](eval/dataset/README.md).
+
+```
+make up
+make eval
+```
+
+Results on the 144 answerable test questions, with 95% intervals:
+
+| Search | Right passage first | Right passage in the top 5 | MRR@10 | nDCG@10 |
+| --- | --- | --- | --- | --- |
+| Keyword (BM25) | 0.30 [0.21, 0.40] | 0.47 [0.38, 0.56] | 0.37 | 0.29 |
+| Vector (BGE-M3) | 0.52 [0.40, 0.65] | 0.74 [0.63, 0.85] | 0.61 | 0.53 |
+| Hybrid, used now | 0.39 [0.29, 0.49] | 0.71 [0.61, 0.81] | 0.51 | 0.44 |
+
+Hybrid search is not the best choice yet. It finds as much as vector search in the top five, but ranks it lower. The weak spot is a question whose answer is only in a document in another language: 0.55 in the top 5, against 0.88 when a document is in the same language.
+
+`make eval` uses the smaller development split. For the test split, run `python -m eval.retrieval_eval --split test`, and add `--misses` to list what was not found.
+
 ## Layout
 
 | Folder | Contents |
@@ -117,6 +138,7 @@ The question and the passages are sent to Groq. Any OpenAI-compatible API works 
 | `make install` | Create the virtual environment and git hooks |
 | `make lint` | Check style, formatting and types |
 | `make test` | Run the tests |
+| `make eval` | Score the search on the evaluation questions |
 | `make format` | Fix style and formatting |
 | `make up` / `make down` | Start or stop local services |
 
