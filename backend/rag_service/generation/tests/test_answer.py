@@ -75,7 +75,7 @@ def test_model_failure_ends_with_one_error_event(error: Exception, code: str) ->
 
 def test_search_failure_is_reported() -> None:
     class BrokenSearcher(FakeSearcher):
-        def search(self, question: str) -> list[SearchResult]:
+        def search_with_rules(self, question: str) -> list[SearchResult]:
             raise ConnectionError("qdrant is down")
 
     events = ask(FakeModel("x"), BrokenSearcher([]))

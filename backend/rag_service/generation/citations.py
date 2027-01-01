@@ -2,6 +2,7 @@
 
 import re
 from collections.abc import Sequence
+from datetime import date
 
 from pydantic import BaseModel, ConfigDict
 
@@ -17,6 +18,7 @@ class Citation(BaseModel):
     number: int
     title: str
     source_url: str
+    published: date
     first_page: int
     last_page: int
     text: str
@@ -42,6 +44,7 @@ def cited_sources(text: str, chunks: Sequence[Chunk]) -> list[Citation]:
             number=number,
             title=chunk.title,
             source_url=chunk.source_url,
+            published=chunk.published,
             first_page=chunk.first_page,
             last_page=chunk.last_page,
             text=chunk.text,

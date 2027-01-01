@@ -47,7 +47,7 @@ AnswerEvent = TokenEvent | SourcesEvent | DoneEvent | ErrorEvent
 
 
 class Searcher(Protocol):
-    def search(self, question: str) -> list[SearchResult]: ...
+    def search_with_rules(self, question: str) -> list[SearchResult]: ...
 
 
 class AnswerService:
@@ -62,7 +62,7 @@ class AnswerService:
         language = language or question_language(question)
         try:
             # search runs the embedding model, so keep it off the event loop
-            results = await asyncio.to_thread(self._searcher.search, question)
+            results = await asyncio.to_thread(self._searcher.search_with_rules, question)
         except Exception:
             logger.exception("search failed")
             yield ErrorEvent(code="unavailable")
@@ -91,6 +91,6 @@ class AnswerService:
         yield DoneEvent(
             language=language,
             answered=bool(text),
-            unsupported_numbers=unsupported_numbers(text, chunks),
+            unsupported_numbers=unsupported_numbers(text, chunks, question),
             latency_ms=round((time.monotonic() - started) * 1000),
         )

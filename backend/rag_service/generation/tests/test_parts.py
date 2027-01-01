@@ -1,5 +1,6 @@
 import asyncio
 from collections.abc import AsyncIterator
+from datetime import date
 
 import pytest
 
@@ -59,7 +60,20 @@ def test_prompt_numbers_the_passages_and_names_the_language() -> None:
     system, user = build_messages("प्रश्न?", [chunk("first"), chunk("second")], "mr")
 
     assert "Write in Marathi" in system["content"]
-    assert "[1] Scheme\nfirst\n\n[2] Scheme\nsecond" in user["content"]
+    assert "[1] Scheme (published 27 March 2026)\nfirst\n\n[2] Scheme" in user["content"]
+
+
+def test_number_from_the_question_is_not_invented() -> None:
+    passages = [chunk("at least 40%")]
+
+    assert unsupported_numbers("50% is above 40% [1]", passages, "I have 50%") == []
+
+
+def test_publication_date_is_not_an_invented_number() -> None:
+    passages = [chunk("मजकूर", published=date(2026, 3, 5))]
+
+    assert unsupported_numbers("5 मार्च 2026 रोजी [1]", passages) == []
+    assert unsupported_numbers("05/03/2026 [1]", passages) == []
 
 
 def run_clean(*pieces: str) -> list[str]:

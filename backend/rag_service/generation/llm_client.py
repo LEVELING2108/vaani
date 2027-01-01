@@ -46,7 +46,8 @@ class OpenAICompatibleModel:
             "messages": messages,
             # the same question should get the same answer
             "temperature": 0,
-            "max_completion_tokens": 1200,
+            # includes the model's thinking, which is not shown
+            "max_completion_tokens": 2000,
             "reasoning_effort": self._reasoning_effort,
             "stream": True,
         }

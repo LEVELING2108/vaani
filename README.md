@@ -6,7 +6,6 @@
 ![Qdrant](https://img.shields.io/badge/Qdrant-20262E?style=flat-square&logo=qdrant&logoColor=F2456B)
 ![BGE-M3](https://img.shields.io/badge/BGE--M3-20262E?style=flat-square&logo=huggingface&logoColor=FFD21E)
 ![ONNX Runtime](https://img.shields.io/badge/ONNX_Runtime-20262E?style=flat-square&logo=onnx&logoColor=9DB8D9)
-![Qwen](https://img.shields.io/badge/Qwen-20262E?style=flat-square&logo=qwen&logoColor=8F88FF)
 ![Docker](https://img.shields.io/badge/Docker-20262E?style=flat-square&logo=docker&logoColor=2496ED)
 ![pytest](https://img.shields.io/badge/pytest-20262E?style=flat-square&logo=pytest&logoColor=2FB5F0)
 ![Ruff](https://img.shields.io/badge/Ruff-20262E?style=flat-square&logo=ruff&logoColor=D7FF64)
@@ -21,7 +20,7 @@ A voice assistant that answers questions about Indian government schemes in Hind
 | --- | --- |
 | Language | Python 3.12 |
 | API | FastAPI, Uvicorn, Pydantic, server-sent events for streaming |
-| Answers | Qwen 3.8 27B on Groq, called with the OpenAI Python client |
+| Answers | gpt-oss-120b on Groq, called with the OpenAI Python client |
 | Embeddings | BGE-M3 (int8), run on the CPU with ONNX Runtime |
 | Search | Qdrant, combining vector search and BM25 keyword search with reciprocal rank fusion |
 | PDF reading | PyMuPDF, Tesseract OCR for Hindi and Marathi |
@@ -64,7 +63,7 @@ The text inside Hindi and Marathi PDFs is often wrong even when the page looks r
 
 ## Search
 
-List the documents to index in `ingestion/documents.toml`, then:
+List the documents to index in `ingestion/documents.toml`. PDFs need a publication date there, press releases bring their own. Then:
 
 ```
 make up
@@ -92,11 +91,11 @@ The answer is streamed as server-sent events:
 | Event | Contents |
 | --- | --- |
 | `token` | The next piece of text, with citations such as `[1]` |
-| `sources` | Title, link, pages and text of each cited passage |
+| `sources` | Title, link, publication date, pages and text of each cited passage |
 | `done` | Language, whether an answer was found, and any numbers in the answer that are in none of the passages |
 | `error` | `busy` when the request limit is used up, otherwise `unavailable` |
 
-The answer is in the language of the question unless `language` is set to `en`, `hi` or `mr`. If the documents do not hold the answer, it says so. `POST /retrieve` returns only the matching passages.
+The answer is in the language of the question unless `language` is set to `en`, `hi` or `mr`. If the documents do not hold the answer, it says so. When two passages disagree, the model is told to use the newer one. `POST /retrieve` returns only the matching passages.
 
 The question and the passages are sent to Groq. Any OpenAI-compatible API works instead: set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_REASONING_EFFORT`.
 
