@@ -10,6 +10,13 @@ import openai
 class ModelBusyError(RuntimeError):
     """The model's request limit is used up for now."""
 
+    def __init__(
+        self, message: str = "request limit reached", retry_after: float | None = None
+    ) -> None:
+        super().__init__(message)
+        # seconds until the next request is allowed, when the service says so
+        self.retry_after = retry_after
+
 
 class ModelError(RuntimeError):
     """The model could not answer."""
@@ -27,6 +34,7 @@ class OpenAICompatibleModel:
         model: str,
         reasoning_effort: str,
         http_client: httpx.AsyncClient | None = None,
+        max_tokens: int = 2000,
     ) -> None:
         # a retry waits until the request limit resets, up to a minute of silence for the
         # person asking, so report the failure at once instead
@@ -39,6 +47,7 @@ class OpenAICompatibleModel:
         )
         self._model = model
         self._reasoning_effort = reasoning_effort
+        self._max_tokens = max_tokens
 
     async def stream(self, messages: list[dict[str, str]]) -> AsyncIterator[str]:
         request: dict[str, Any] = {
@@ -47,7 +56,7 @@ class OpenAICompatibleModel:
             # the same question should get the same answer
             "temperature": 0,
             # includes the model's thinking, which is not shown
-            "max_completion_tokens": 2000,
+            "max_completion_tokens": self._max_tokens,
             "reasoning_effort": self._reasoning_effort,
             "stream": True,
         }
@@ -56,6 +65,7 @@ class OpenAICompatibleModel:
                 if chunk.choices and chunk.choices[0].delta.content:
                     yield chunk.choices[0].delta.content
         except openai.RateLimitError as error:
-            raise ModelBusyError("request limit reached") from error
+            wait = error.response.headers.get("retry-after")
+            raise ModelBusyError(retry_after=float(wait) if wait else None) from error
         except openai.OpenAIError as error:
             raise ModelError(type(error).__name__) from error
