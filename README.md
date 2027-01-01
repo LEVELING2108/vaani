@@ -4,6 +4,20 @@ A voice assistant that answers questions about Indian government schemes in Hind
 
 > Early development. So far it can collect scheme documents, read them, and answer typed questions with sources. There is no voice or web app yet.
 
+## Tech stack
+
+| Part | Tools |
+| --- | --- |
+| Language | Python 3.12 |
+| API | FastAPI, Uvicorn, Pydantic, server-sent events for streaming |
+| Answers | Qwen 3.8 27B on Groq, called with the OpenAI Python client |
+| Embeddings | BGE-M3 (int8), run on the CPU with ONNX Runtime |
+| Search | Qdrant, combining vector search and BM25 keyword search with reciprocal rank fusion |
+| PDF reading | PyMuPDF, Tesseract OCR for Hindi and Marathi |
+| Press releases | httpx, Beautiful Soup |
+| Local services | Docker Compose |
+| Code quality | pytest, mypy, Ruff, pre-commit, gitleaks |
+
 ## Setup
 
 Needs Python 3.12, Docker and Make.
