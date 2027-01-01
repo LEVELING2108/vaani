@@ -128,6 +128,17 @@ Keyword search is off by default because it cannot match a question to a documen
 
 `make eval` uses the smaller development split. For the test split, run `python -m eval.retrieval_eval --split test`, and add `--misses` to list what was not found.
 
+### Question language
+
+The answer is written in the language of the question, so Hindi and Marathi have to be told apart. Grammar words decide first, then letter groups that are typical of one language. Share of questions taken for the wrong language:
+
+| Questions not used for training | Hindi | Marathi |
+| --- | --- | --- |
+| Everyday questions (1,265 Hindi, 7,657 Marathi) | 0.2% | 0.1% |
+| Three-word pieces of scheme documents | 2.1% | 5.7% |
+
+`python -m ml.question_language.train` learns the letter groups again and prints these numbers. The everyday questions come from [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR). Hindi or Marathi typed in English letters is not recognised yet and is answered in English.
+
 ## Layout
 
 | Folder | Contents |
