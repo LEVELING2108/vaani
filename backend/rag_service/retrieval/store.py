@@ -15,17 +15,20 @@ from backend.rag_service.retrieval.bm25 import (
 from backend.rag_service.retrieval.embedder import VECTOR_SIZE, Embedder, Vector
 from backend.rag_service.retrieval.models import Chunk, SearchResult
 
+Mode = Literal["hybrid", "dense", "keyword"]
+
 COLLECTION = "scheme_chunks"
 DENSE = "dense"
 KEYWORD = "bm25"
 CANDIDATES = 20
+# Adding keyword search made results worse: it cannot match a question to a document in
+# another language, and puts unrelated passages in front.
+DEFAULT_MODE: Mode = "dense"
 # a long document could otherwise fill every place and hide a newer or more exact one
 MAX_PER_DOCUMENT = 3
 # the usual constant for rank fusion; Qdrant's own default is much smaller and favours rank 1
 RRF_K = 60
 UPLOAD_BATCH = 64
-
-Mode = Literal["hybrid", "dense", "keyword"]
 
 
 class ChunkStore:
@@ -34,7 +37,11 @@ class ChunkStore:
         self._embedder = embedder
 
     def replace_all(self, chunks: Sequence[Chunk], vectors: Sequence[Vector]) -> None:
-        """Make the collection hold exactly these chunks. Search keeps working meanwhile."""
+        """Make the collection hold exactly these chunks. Search keeps working meanwhile.
+
+        Each chunk has a row of vectors, one for each of its parts. The part that is closest
+        to the question decides the score of the chunk.
+        """
         if not chunks:
             raise ValueError("no chunks to store")
         self._create_collection()
@@ -65,7 +72,7 @@ class ChunkStore:
         question: str,
         language: str | None = None,
         limit: int = 5,
-        mode: Mode = "hybrid",
+        mode: Mode = DEFAULT_MODE,
     ) -> list[SearchResult]:
         only = None
         if language:
@@ -74,9 +81,10 @@ class ChunkStore:
 
         searches = []
         if mode != "keyword":
-            vector = self._embedder.embed(question).tolist()
             searches.append(
-                models.Prefetch(query=vector, using=DENSE, filter=only, limit=CANDIDATES)
+                models.Prefetch(
+                    query=self._embed(question), using=DENSE, filter=only, limit=CANDIDATES
+                )
             )
         if mode != "dense":
             keywords = _sparse(query_vector(question))
@@ -126,7 +134,7 @@ class ChunkStore:
         )
         response = self._client.query_points(
             COLLECTION,
-            query=self._embedder.embed(question).tolist(),
+            query=self._embed(question),
             using=DENSE,
             query_filter=rules,
             limit=1,
@@ -145,19 +153,36 @@ class ChunkStore:
     def count(self) -> int:
         return self._client.count(COLLECTION).count
 
+    def _embed(self, question: str) -> list[list[float]]:
+        # chunks have a row of vectors, so the question is a row of one
+        return [self._embedder.embed(question).tolist()]
+
     def _create_collection(self) -> None:
         if self._client.collection_exists(COLLECTION):
-            return
+            if self._has_vectors_per_part():
+                return
+            # made by an older version, with one vector per chunk
+            self._client.delete_collection(COLLECTION)
         self._client.create_collection(
             COLLECTION,
             vectors_config={
-                DENSE: models.VectorParams(size=VECTOR_SIZE, distance=models.Distance.COSINE)
+                DENSE: models.VectorParams(
+                    size=VECTOR_SIZE,
+                    distance=models.Distance.COSINE,
+                    multivector_config=models.MultiVectorConfig(
+                        comparator=models.MultiVectorComparator.MAX_SIM
+                    ),
+                )
             },
             sparse_vectors_config={
                 KEYWORD: models.SparseVectorParams(modifier=models.Modifier.IDF)
             },
         )
         self._client.create_payload_index(COLLECTION, "language", models.PayloadSchemaType.KEYWORD)
+
+    def _has_vectors_per_part(self) -> bool:
+        vectors = self._client.get_collection(COLLECTION).config.params.vectors
+        return isinstance(vectors, dict) and vectors[DENSE].multivector_config is not None
 
 
 def _sparse(vector: KeywordVector) -> models.SparseVector:

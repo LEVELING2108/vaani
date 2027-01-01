@@ -10,6 +10,8 @@ from ingestion.index.documents import Document
 
 MAX_TOKENS = 450
 OVERLAP_TOKENS = 60
+PIECE_TOKENS = 120
+PIECE_STEP_WORDS = 8
 CHUNK_NAMESPACE = uuid.UUID("6f1c1d0e-6a53-4c0b-9d0b-3f0b7f1f5a11")
 
 # after a danda, question or exclamation mark, or a full stop followed by a space
@@ -42,6 +44,32 @@ def chunk_document(
     if current:
         chunks.append(_build(document, current, len(chunks), to_review))
     return chunks
+
+
+def split_for_search(text: str, count_tokens: CountTokens, max_tokens: int) -> list[str]:
+    """Short overlapping parts of a chunk, each of which gets its own vector.
+
+    One vector for a whole chunk mixes several rules, and the one that was asked about gets
+    lost, most of all when the question is in another language.
+    """
+    words = text.split()
+    groups = [
+        " ".join(words[start : start + PIECE_STEP_WORDS])
+        for start in range(0, len(words), PIECE_STEP_WORDS)
+    ]
+    sizes = [count_tokens(group) for group in groups]
+    parts: list[str] = []
+    start = 0
+    while start < len(groups):
+        end = start + 1
+        while end < len(groups) and sum(sizes[start : end + 1]) <= max_tokens:
+            end += 1
+        parts.append(" ".join(groups[start:end]))
+        if end == len(groups):
+            break
+        # a quarter is repeated, so a rule on the border is whole in one of the two
+        start = max(start + 1, end - max(1, (end - start) // 4))
+    return parts
 
 
 def _pieces(document: Document, count_tokens: CountTokens, max_tokens: int) -> Iterator[Piece]:

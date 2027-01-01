@@ -9,7 +9,7 @@ from qdrant_client import QdrantClient
 from backend.rag_service.config import Settings
 from backend.rag_service.retrieval.embedder import MODEL_ID, BgeM3Embedder, TokenCounter
 from backend.rag_service.retrieval.store import ChunkStore
-from ingestion.index.chunking import chunk_document
+from ingestion.index.chunking import PIECE_TOKENS, chunk_document, split_for_search
 from ingestion.index.documents import load_documents
 from ingestion.index.vector_cache import embed_chunks
 
@@ -28,7 +28,13 @@ def main() -> None:
     chunks = [chunk for doc in documents for chunk in chunk_document(doc, count_tokens)]
 
     embedder = BgeM3Embedder()
-    vectors = embed_chunks(chunks, embedder, args.data_dir / "index" / "vectors.npz", MODEL_ID)
+    vectors = embed_chunks(
+        chunks,
+        lambda chunk: split_for_search(chunk.text, count_tokens, PIECE_TOKENS),
+        embedder,
+        args.data_dir / "index" / "vectors.npz",
+        f"{MODEL_ID}/{PIECE_TOKENS} tokens",
+    )
     if args.embed_only:
         return
 

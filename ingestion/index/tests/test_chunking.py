@@ -1,7 +1,7 @@
 from datetime import date
 
 from backend.rag_service.retrieval.models import Chunk
-from ingestion.index.chunking import chunk_document
+from ingestion.index.chunking import chunk_document, split_for_search
 from ingestion.index.documents import Document, Page
 
 
@@ -66,3 +66,23 @@ def test_ids_stay_the_same_until_the_text_changes() -> None:
 
 def test_empty_pages_make_no_chunks() -> None:
     assert chunks(document("", " \n ")) == []
+
+
+def test_parts_for_search_overlap_and_cover_everything() -> None:
+    text = " ".join(str(number) for number in range(100))
+
+    parts = [part.split() for part in split_for_search(text, count_words, 32)]
+
+    assert all(len(part) <= 32 for part in parts)
+    assert all(after[0] in before for before, after in zip(parts, parts[1:], strict=False))
+    assert list(dict.fromkeys(word for part in parts for word in part)) == text.split()
+
+
+def test_short_text_is_one_part() -> None:
+    assert split_for_search("एक दो\nतीन", count_words, 32) == ["एक दो तीन"]
+
+
+def test_a_word_group_over_the_limit_still_becomes_a_part() -> None:
+    parts = split_for_search("a b c d e f g h i", count_words, 3)
+
+    assert parts == ["a b c d e f g h", "i"]

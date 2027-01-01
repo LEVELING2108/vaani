@@ -11,12 +11,11 @@ from qdrant_client import QdrantClient
 from backend.rag_service.config import Settings
 from backend.rag_service.retrieval.embedder import BgeM3Embedder, Embedder, Vector
 from backend.rag_service.retrieval.models import Chunk, SearchResult
-from backend.rag_service.retrieval.store import ChunkStore, Mode
+from backend.rag_service.retrieval.store import DEFAULT_MODE, ChunkStore, Mode
 from eval.metrics import confidence_interval, hit, ndcg, reciprocal_rank
 from eval.questions import LANGUAGES, Fact, Language, find_answers, load_facts
 
 MODES: tuple[Mode, ...] = ("keyword", "dense", "hybrid")
-DEFAULT: Mode = "hybrid"
 DEPTH = 10
 
 Score = Callable[["Ranking"], float]
@@ -103,7 +102,7 @@ def per_fact(rankings: Iterable[Ranking], score: Score) -> list[float]:
 
 
 def report(searched: dict[Mode, list[Ranking]], given: list[Ranking]) -> str:
-    baseline = searched[DEFAULT]
+    baseline = searched[DEFAULT_MODE]
     facts = len({ranking.fact.id for ranking in baseline})
     lines = [f"{len(baseline)} questions on {facts} facts, mean [95% interval]", ""]
 
@@ -116,11 +115,11 @@ def report(searched: dict[Mode, list[Ranking]], given: list[Ranking]) -> str:
             cells.append(f"{interval.mean:.2f} [{interval.low:.2f}, {interval.high:.2f}]")
         lines.append(f"| {mode} | " + " | ".join(cells) + " |")
 
-    lines += ["", f"Difference from {DEFAULT} on the same questions:", ""]
+    lines += ["", f"Difference from {DEFAULT_MODE} on the same questions:", ""]
     lines.append("| Search | " + " | ".join(SCORES) + " |")
     lines.append("| --- |" + " --- |" * len(SCORES))
     for mode, rankings in searched.items():
-        if mode == DEFAULT:
+        if mode == DEFAULT_MODE:
             continue
         cells = []
         for score in SCORES.values():
@@ -135,7 +134,7 @@ def report(searched: dict[Mode, list[Ranking]], given: list[Ranking]) -> str:
         "Questions where a right passage reaches the language model, with the eligibility rules "
         f"added: {reached.mean:.2f} [{reached.low:.2f}, {reached.high:.2f}]",
         "",
-        f"| {DEFAULT}, by group | questions | " + " | ".join(SCORES) + " |",
+        f"| {DEFAULT_MODE}, by group | questions | " + " | ".join(SCORES) + " |",
         "| --- | --- |" + " --- |" * len(SCORES),
     ]
     groups: dict[str, list[Ranking]] = defaultdict(list)

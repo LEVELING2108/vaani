@@ -63,5 +63,5 @@ def test_report_compares_searches_on_the_same_questions() -> None:
     text = report(searched, given)
 
     assert "3 questions on 1 facts" in text
-    assert "| dense | +1.00 [+1.00, +1.00] | +0.00 [+0.00, +0.00] |" in text
+    assert "| hybrid | -1.00 [-1.00, -1.00] | +0.00 [+0.00, +0.00] |" in text
     assert "rules added: 0.00" in text

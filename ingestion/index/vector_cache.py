@@ -1,7 +1,7 @@
 """Keeps vectors on disk, so only new or changed chunks go through the model."""
 
 import logging
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 
 import numpy as np
@@ -15,43 +15,56 @@ SAVE_EVERY = 25
 
 
 def embed_chunks(
-    chunks: Sequence[Chunk], embedder: Embedder, path: Path, model_id: str
+    chunks: Sequence[Chunk],
+    split: Callable[[Chunk], list[str]],
+    embedder: Embedder,
+    path: Path,
+    settings: str,
 ) -> list[Vector]:
-    """Vectors in the order of the chunks. Work is saved as it goes, so a stopped run can resume."""
-    known = _load(path, model_id)
+    """A row of vectors for each chunk, one per part, in the order of the chunks.
+
+    Work is saved as it goes, so a stopped run can resume. `settings` names the model and how
+    chunks are split: with other settings, everything is embedded again.
+    """
+    known = _load(path, settings)
     missing = [chunk for chunk in chunks if chunk.id not in known]
     logger.info("%s chunks, %s to embed", len(chunks), len(missing))
 
     for done, chunk in enumerate(missing, start=1):
-        known[chunk.id] = embedder.embed(chunk.search_text)
+        # a part alone may not name its scheme
+        parts = [f"{chunk.title}\n{part}" for part in split(chunk)]
+        known[chunk.id] = np.stack([embedder.embed(part) for part in parts])
         if done % SAVE_EVERY == 0:
-            _save(path, model_id, known)
+            _save(path, settings, known)
             logger.info("embedded %s of %s", done, len(missing))
 
     current = {chunk.id: known[chunk.id] for chunk in chunks}
-    _save(path, model_id, current)
+    _save(path, settings, current)
     return list(current.values())
 
 
-def _load(path: Path, model_id: str) -> dict[str, Vector]:
+def _load(path: Path, settings: str) -> dict[str, Vector]:
     if not path.exists():
         return {}
     with np.load(path) as saved:
-        # vectors from different models cannot be compared with each other
-        if str(saved["model_id"]) != model_id:
+        # vectors made in different ways cannot be compared with each other
+        if "settings" not in saved or str(saved["settings"]) != settings:
             return {}
-        return dict(zip(saved["ids"].tolist(), saved["vectors"], strict=True))
+        ends = np.cumsum(saved["parts"])
+        rows = np.split(saved["vectors"], ends[:-1])
+        return dict(zip(saved["ids"].tolist(), rows, strict=True))
 
 
-def _save(path: Path, model_id: str, vectors: dict[str, Vector]) -> None:
+def _save(path: Path, settings: str, vectors: dict[str, Vector]) -> None:
     if not vectors:
         return
     path.parent.mkdir(parents=True, exist_ok=True)
     partial = path.with_name(f"partial-{path.name}")
     np.savez(
         partial,
-        model_id=np.array(model_id),
+        settings=np.array(settings),
         ids=np.array(list(vectors)),
-        vectors=np.stack(list(vectors.values())),
+        parts=np.array([len(rows) for rows in vectors.values()]),
+        vectors=np.concatenate(list(vectors.values())),
     )
     partial.replace(path)

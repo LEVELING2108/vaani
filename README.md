@@ -22,7 +22,7 @@ A voice assistant that answers questions about Indian government schemes in Hind
 | API | FastAPI, Uvicorn, Pydantic, server-sent events for streaming |
 | Answers | gpt-oss-120b on Groq, called with the OpenAI Python client |
 | Embeddings | BGE-M3 (int8), run on the CPU with ONNX Runtime |
-| Search | Qdrant, combining vector search and BM25 keyword search with reciprocal rank fusion |
+| Search | Qdrant, with several vectors per passage; BM25 keyword search is kept for comparison |
 | PDF reading | PyMuPDF, Tesseract OCR for Hindi and Marathi |
 | Press releases | httpx, Beautiful Soup |
 | Local services | Docker Compose |
@@ -112,11 +112,19 @@ Results on the 144 answerable test questions, with 95% intervals:
 
 | Search | Right passage first | Right passage in the top 5 | MRR@10 | nDCG@10 |
 | --- | --- | --- | --- | --- |
-| Keyword (BM25) | 0.30 [0.21, 0.40] | 0.47 [0.38, 0.56] | 0.37 | 0.29 |
-| Vector (BGE-M3) | 0.52 [0.40, 0.65] | 0.74 [0.63, 0.85] | 0.61 | 0.53 |
-| Hybrid, used now | 0.39 [0.29, 0.49] | 0.71 [0.61, 0.81] | 0.51 | 0.44 |
+| Keyword (BM25) | 0.30 [0.21, 0.40] | 0.47 [0.38, 0.56] | 0.38 | 0.29 |
+| Vector (BGE-M3), used now | 0.63 [0.52, 0.74] | 0.83 [0.74, 0.92] | 0.71 | 0.64 |
+| Hybrid of both | 0.49 [0.41, 0.58] | 0.73 [0.63, 0.82] | 0.59 | 0.51 |
 
-Hybrid search is not the best choice yet. It finds as much as vector search in the top five, but ranks it lower. The weak spot is a question whose answer is only in a document in another language: 0.55 in the top 5, against 0.88 when a document is in the same language.
+Each passage is split into parts of about 120 tokens with a vector each, and its best part decides its score. Before, a passage had one vector and hybrid search was used. What changed on the same questions:
+
+| Right passage in the top 5 | Before | Now |
+| --- | --- | --- |
+| All test questions | 0.71 | 0.83 |
+| A document in the language of the question has the answer | 0.88 | 0.84 |
+| Only a document in another language has the answer | 0.55 | 0.83 |
+
+Keyword search is off by default because it cannot match a question to a document in another language. The cost is that an abbreviation or code, such as PFMS, can rank lower than it did.
 
 `make eval` uses the smaller development split. For the test split, run `python -m eval.retrieval_eval --split test`, and add `--misses` to list what was not found.
 
