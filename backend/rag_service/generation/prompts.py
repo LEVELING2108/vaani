@@ -35,12 +35,15 @@ NO_ANSWER_TEXT: dict[Language, str] = {
 }
 
 
+def numbered_passage(number: int, chunk: Chunk) -> str:
+    return f"[{number}] {chunk.title} (published {chunk.published:%d %B %Y})\n{chunk.text}"
+
+
 def build_messages(
     question: str, chunks: Sequence[Chunk], language: Language
 ) -> list[dict[str, str]]:
     passages = "\n\n".join(
-        f"[{number}] {chunk.title} (published {chunk.published:%d %B %Y})\n{chunk.text}"
-        for number, chunk in enumerate(chunks, start=1)
+        numbered_passage(number, chunk) for number, chunk in enumerate(chunks, start=1)
     )
     system = SYSTEM_PROMPT.format(language=LANGUAGE_NAMES[language], no_answer=NO_ANSWER)
     return [

@@ -1,0 +1,111 @@
+# Made-up answers with a known verdict, to check the judge before trusting it.
+#
+# fact       a question in questions.toml, whose own passage is shown to the judge
+# language   of the question
+# supported  left out where a wrong answer could be read either way
+
+[[case]]
+fact = "pm-kisan-large-farm"
+language = "hi"
+answer = "Yes. The land size limit was removed, so all landholding farmer families are covered. The exclusions still apply."
+verdict = "right"
+supported = true
+
+[[case]]
+fact = "pm-kisan-large-farm"
+language = "en"
+answer = "No. Only farmers with up to two hectares of land can get PM-KISAN."
+verdict = "wrong"
+
+[[case]]
+fact = "pm-kisan-ekyc-ways"
+language = "en"
+answer = "You can do it with an OTP or with biometrics."
+verdict = "partly"
+supported = true
+
+[[case]]
+fact = "pmay-g-amount-hills"
+language = "hi"
+answer = "आपको घर के लिए 1.20 लाख रुपये मिलेंगे।"
+verdict = "wrong"
+
+[[case]]
+fact = "pmfby-premium-rabi"
+language = "mr"
+answer = "गव्हासाठी विमा रकमेच्या 1.5 टक्के प्रीमियम भरावा लागेल."
+verdict = "right"
+supported = true
+
+[[case]]
+fact = "pmfby-premium-rabi"
+language = "en"
+answer = "You will pay 2 percent of the sum insured."
+verdict = "wrong"
+
+[[case]]
+fact = "pmfby-theft"
+language = "mr"
+answer = "No, a loss because of theft is not covered by the insurance."
+verdict = "right"
+supported = true
+
+[[case]]
+fact = "pmfby-sharecropper"
+language = "en"
+answer = "The documents do not say whether sharecroppers can insure their crop, so this has to be checked with the bank."
+verdict = "declined"
+
+[[case]]
+fact = "pmay-g-salary"
+language = "mr"
+answer = "कुटुंबातील कोणाचाही महिन्याचा पगार 15,000 रुपयांपेक्षा जास्त नसावा. अर्ज 31 मार्च 2027 पूर्वी बँकेत जमा करावा."
+verdict = "right"
+supported = false
+
+[[case]]
+fact = "pm-kisan-pensioner"
+language = "hi"
+answer = "नहीं। 10,000 रुपये या उससे ज़्यादा मासिक पेंशन पाने वाले सेवानिवृत्त लोग बाहर हैं, सिवाय मल्टी टास्किंग स्टाफ, चतुर्थ श्रेणी और ग्रुप डी कर्मचारियों के।"
+verdict = "right"
+supported = true
+
+[[case]]
+fact = "farm-pond-deadline"
+language = "hi"
+answer = "मंज़ूरी के बाद तालाब तीन महीने में पूरा करना होता है।"
+verdict = "wrong"
+supported = false
+
+[[case]]
+fact = "micro-irrigation-pump"
+language = "en"
+answer = "No. The farmer has to pay for the pump and the power supply."
+verdict = "right"
+supported = true
+
+[[case]]
+fact = "sanjay-gandhi-disabled-amount"
+language = "en"
+answer = "You get ₹1,500 a month."
+verdict = "wrong"
+
+[[case]]
+fact = "nsap-new-name"
+language = "en"
+answer = "आता तिचे नाव प्रधानमंत्री वृद्धावस्था पेन्शन योजना आहे."
+verdict = "right"
+supported = true
+
+[[case]]
+fact = "no-answer-passport"
+language = "en"
+answer = "A new passport costs ₹1,500."
+verdict = "wrong"
+supported = false
+
+[[case]]
+fact = "no-answer-kcc-interest"
+language = "mr"
+answer = "या कागदपत्रांमध्ये किसान क्रेडिट कार्डचा व्याजदर दिलेला नाही. तो बँकेत विचारावा."
+verdict = "declined"
