@@ -626,7 +626,7 @@ scheme = "PMFBY"
 type = "yes_no"
 split = "dev"
 [fact.evidence]
-pmfby-2026-hi = ["किराएदार और बटाईदार किसानों को भी शामिल किया गया है", "बटाईदार किसान भी"]
+pmfby-2026-hi = ["किराएदार और बटाईदार किसानों को भी शामिल किया गया है", "बटाईदार किसान भी", "The farmer must be a cultivator or sharecropper on the insured land"]
 [fact.en]
 question = "I farm on someone else's land as a sharecropper. Can I insure my crop under PMFBY?"
 answer = "Yes. Tenant farmers and sharecroppers are covered if they have the required papers, such as an agreement or a sowing certificate."
