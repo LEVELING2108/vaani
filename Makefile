@@ -19,7 +19,7 @@ install:
 lint:
 	$(PY) -m ruff check .
 	$(PY) -m ruff format --check .
-	$(PY) -m mypy backend ingestion eval
+	$(PY) -m mypy backend ingestion eval ml
 
 format:
 	$(PY) -m ruff check --fix --exit-zero .
