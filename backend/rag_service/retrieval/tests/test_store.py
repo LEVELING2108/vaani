@@ -2,11 +2,11 @@ import uuid
 
 import numpy as np
 import pytest
-from qdrant_client import QdrantClient
+from qdrant_client import QdrantClient, models
 
 from backend.rag_service.retrieval.embedder import VECTOR_SIZE, Vector
 from backend.rag_service.retrieval.models import Chunk
-from backend.rag_service.retrieval.store import ChunkStore
+from backend.rag_service.retrieval.store import COLLECTION, DENSE, ChunkStore
 
 TOPICS = {"pension": 0, "पेंशन": 0, "crop": 1, "फसल": 1}
 
@@ -54,7 +54,7 @@ def store() -> ChunkStore:
 
 
 def fill(store: ChunkStore, chunks: list[Chunk]) -> None:
-    store.replace_all(chunks, [FakeEmbedder().embed(c.text) for c in chunks])
+    store.replace_all(chunks, [np.stack([FakeEmbedder().embed(c.text)]) for c in chunks])
 
 
 def test_all_chunks_returns_what_is_stored(store: ChunkStore) -> None:
@@ -74,7 +74,7 @@ def test_keyword_search_finds_an_exact_code(store: ChunkStore) -> None:
 
 
 def test_hybrid_ranks_a_chunk_found_by_both_searches_first(store: ChunkStore) -> None:
-    results = store.search("crop form")
+    results = store.search("crop form", mode="hybrid")
 
     assert results[0].chunk == CHUNKS[1]
     assert results[0].score == pytest.approx(2 / 61, rel=0.05)
@@ -101,6 +101,36 @@ def test_english_scheme_name_finds_a_document_in_another_language() -> None:
     results = store.search("Sanjay Gandhi", mode="keyword")
 
     assert [r.chunk.text for r in results] == [hindi.text]
+
+
+def test_the_closest_part_decides_the_score_of_a_chunk() -> None:
+    store = ChunkStore(QdrantClient(":memory:"), FakeEmbedder())
+    mixed, vague = chunk("pension and other rules"), chunk("general rules")
+    embed = FakeEmbedder().embed
+    pension, other = embed("pension"), embed("crop")
+    store.replace_all([mixed, vague], [np.stack([other, pension]), np.stack([pension + other])])
+
+    results = store.search("pension")
+
+    # the average of its parts would only be as close as the vague chunk
+    assert [r.chunk for r in results] == [mixed, vague]
+    assert results[0].score == pytest.approx(1)
+    assert results[1].score < 0.8
+
+
+def test_an_index_with_one_vector_per_chunk_is_made_again() -> None:
+    client = QdrantClient(":memory:")
+    client.create_collection(
+        COLLECTION,
+        vectors_config={
+            DENSE: models.VectorParams(size=VECTOR_SIZE, distance=models.Distance.COSINE)
+        },
+    )
+    store = ChunkStore(client, FakeEmbedder())
+
+    fill(store, CHUNKS)
+
+    assert store.search("pension")[0].chunk in CHUNKS
 
 
 def test_one_document_cannot_fill_every_place() -> None:

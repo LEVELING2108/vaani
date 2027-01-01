@@ -7,14 +7,14 @@ from qdrant_client import QdrantClient
 
 from backend.rag_service.config import Settings
 from backend.rag_service.retrieval.embedder import BgeM3Embedder
-from backend.rag_service.retrieval.store import ChunkStore
+from backend.rag_service.retrieval.store import DEFAULT_MODE, ChunkStore
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m backend.rag_service.retrieval")
     parser.add_argument("question")
     parser.add_argument("--language", choices=["en", "hi", "mr"], help="only this language")
-    parser.add_argument("--mode", choices=["hybrid", "dense", "keyword"], default="hybrid")
+    parser.add_argument("--mode", choices=["hybrid", "dense", "keyword"], default=DEFAULT_MODE)
     parser.add_argument("--limit", type=int, default=5)
     args = parser.parse_args()
 
