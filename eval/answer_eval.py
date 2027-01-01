@@ -35,7 +35,7 @@ from backend.rag_service.retrieval.embedder import BgeM3Embedder
 from backend.rag_service.retrieval.models import Chunk, SearchResult
 from backend.rag_service.retrieval.store import ChunkStore
 from eval.judge import Judgement, judge
-from eval.metrics import confidence_interval
+from eval.metrics import share_interval
 from eval.questions import LANGUAGES, Fact, Language, find_answers, load_facts
 from eval.saved import DAY, MINUTE, REPLIES, answer_model, judge_model
 
@@ -139,7 +139,7 @@ def _share(rows: Sequence[Scored], passes: Callable[[Scored], bool]) -> str:
     values: dict[str, list[float]] = defaultdict(list)
     for row in rows:
         values[row.fact.id].append(float(passes(row)))
-    interval = confidence_interval([sum(value) / len(value) for value in values.values()])
+    interval = share_interval([sum(value) / len(value) for value in values.values()])
     return f"{interval.mean:.2f} [{interval.low:.2f}, {interval.high:.2f}] | {len(rows)}"
 
 

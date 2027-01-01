@@ -96,6 +96,6 @@ def test_report_keeps_answerable_questions_apart() -> None:
     text = report(rows)
 
     assert "| Right answer | 0.50 [0.00, 1.00] | 2 |" in text
-    assert "| Declined, when the documents do not say | 1.00 [1.00, 1.00] | 1 |" in text
+    assert "| Declined, when the documents do not say | 1.00 [0.03, 1.00] | 1 |" in text
     assert "| No number from outside the passages | 0.50 [0.00, 1.00] | 2 |" in text
     assert "| a right passage was found | 1 | 0 | 1 | 0 |" in text
