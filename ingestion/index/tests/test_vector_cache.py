@@ -1,3 +1,4 @@
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -20,7 +21,15 @@ class CountingEmbedder:
 
 def make_chunks(*texts: str) -> list[Chunk]:
     pages = [Page(number=1, text="\n".join(f"{text}." for text in texts))]
-    document = Document(id="doc", title="T", scheme="S", language="en", source_url="u", pages=pages)
+    document = Document(
+        id="doc",
+        title="T",
+        scheme="S",
+        language="en",
+        source_url="u",
+        published=date(2026, 3, 19),
+        pages=pages,
+    )
     return chunk_document(document, lambda text: len(text.split()), 1, 0)
 
 

@@ -13,5 +13,6 @@ class Settings(BaseSettings):
 
     groq_api_key: SecretStr | None = None
     llm_base_url: str = "https://api.groq.com/openai/v1"
-    llm_model: str = "qwen/qwen3.8-27b"
-    llm_reasoning_effort: str = "none"
+    llm_model: str = "openai/gpt-oss-120b"
+    # with less thinking, models got questions like "can I apply if I own a motorcycle?" wrong
+    llm_reasoning_effort: str = "medium"

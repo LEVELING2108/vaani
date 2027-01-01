@@ -96,6 +96,8 @@ def _build(
         scheme=document.scheme,
         language=document.language,
         source_url=document.source_url,
+        published=document.published,
+        eligibility_rules=document.eligibility_rules,
         first_page=min(pages),
         last_page=max(pages),
         text=text,

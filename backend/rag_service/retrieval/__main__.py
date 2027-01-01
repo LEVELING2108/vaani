@@ -28,8 +28,8 @@ def main() -> None:
         store.search(args.question, args.language, args.limit, args.mode), start=1
     ):
         chunk = result.chunk
-        print(f"\n{rank}. [{chunk.language}] {chunk.title}, page {chunk.first_page}")
-        print(f"   {chunk.source_url}")
+        print(f"\n{rank}. [{chunk.language}] {chunk.title}")
+        print(f"   {chunk.published}, page {chunk.first_page}, {chunk.source_url}")
         print(f"   {chunk.text[:300].replace(chr(10), ' ')}")
 
 
