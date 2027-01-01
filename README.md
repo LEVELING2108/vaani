@@ -128,6 +128,27 @@ Keyword search is off by default because it cannot match a question to a documen
 
 `make eval` uses the smaller development split. For the test split, run `python -m eval.retrieval_eval --split test`, and add `--misses` to list what was not found.
 
+### Written answers
+
+`make eval-answers` asks the questions, and a second model (Qwen3.8 27B) compares each answer with the reference answer and the passages it cites. First results on the development questions, each asked in one language:
+
+| Check | Passed | 95% interval |
+| --- | --- | --- |
+| Right answer | 22 of 24 | 0.79 to 1.00 |
+| Declined, when the documents do not say | 5 of 5 | 0.48 to 1.00 |
+| Cites a passage that holds the answer | 21 of 22 | 0.86 to 1.00 |
+| In the language of the question | 29 of 29 | 0.88 to 1.00 |
+
+Of the two that did not pass the first check, one answer was incomplete, and one question was declined because the search did not find the passage.
+
+These numbers are early:
+
+- There are few questions, and they are the ones used during development. The test questions have not been asked yet.
+- The judge has not been compared with people. On made-up answers with a known verdict it agrees on 21 of 25, see `python -m eval.judge_check`.
+- It misses small additions to a right answer: it noticed 3 of 5 in the made-up ones. It also called all 23 real answers fully backed by their passages, but two had a detail that the passages do not say.
+
+Groq's free plan allows about 50 answers a day. Replies are saved in `data/eval/`, so the same command goes on where it stopped. Add `--keep-going` to wait for the limits instead, and `--rounds 1` to ask each question in one language only.
+
 ### Question language
 
 The answer is written in the language of the question, so Hindi and Marathi have to be told apart. Grammar words decide first, then letter groups that are typical of one language. Share of questions taken for the wrong language:
@@ -158,6 +179,7 @@ The answer is written in the language of the question, so Hindi and Marathi have
 | `make lint` | Check style, formatting and types |
 | `make test` | Run the tests |
 | `make eval` | Score the search on the evaluation questions |
+| `make eval-answers` | Score the written answers, which uses the Groq limit |
 | `make format` | Fix style and formatting |
 | `make up` / `make down` | Start or stop local services |
 

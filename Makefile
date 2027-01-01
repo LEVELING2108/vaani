@@ -8,7 +8,7 @@ endif
 
 COMPOSE := docker compose -f infra/docker-compose.yml
 
-.PHONY: install lint format test eval up down
+.PHONY: install lint format test eval eval-answers up down
 
 install:
 	$(BASE_PYTHON) -m venv .venv
@@ -30,6 +30,9 @@ test:
 
 eval:
 	$(PY) -m eval.retrieval_eval
+
+eval-answers:
+	$(PY) -m eval.answer_eval
 
 up:
 	$(COMPOSE) up -d --wait

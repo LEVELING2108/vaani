@@ -51,3 +51,10 @@ def test_failures_are_reported_without_retrying(status: int, error: type[Excepti
         run(httpx.Response(status, headers={"retry-after": "30"}, json={}), requests)
 
     assert len(requests) == 1
+
+
+def test_a_busy_model_says_how_long_to_wait() -> None:
+    with pytest.raises(ModelBusyError) as caught:
+        run(httpx.Response(429, json={}, headers={"retry-after": "12"}), [])
+
+    assert caught.value.retry_after == 12

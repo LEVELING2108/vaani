@@ -43,3 +43,17 @@ def confidence_interval(values: Sequence[float], seed: int = 0) -> Interval:
     picks = np.random.default_rng(seed).integers(len(numbers), size=(RESAMPLES, len(numbers)))
     low, high = np.percentile(numbers[picks].mean(axis=1), [2.5, 97.5])
     return Interval(float(numbers.mean()), float(low), float(high))
+
+
+def share_interval(values: Sequence[float]) -> Interval:
+    """The same for shares between 0 and 1, also when every answer passes or every one fails.
+
+    Drawing again from equal values always gives the same mean, as if 5 out of 5 were certain,
+    so those cases get the exact (Clopper-Pearson) interval.
+    """
+    bound = float(0.025 ** (1 / len(values)))
+    if all(value == 1 for value in values):
+        return Interval(1.0, bound, 1.0)
+    if all(value == 0 for value in values):
+        return Interval(0.0, 0.0, 1 - bound)
+    return confidence_interval(values)
