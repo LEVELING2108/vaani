@@ -13,7 +13,7 @@ COMPOSE := docker compose -f infra/docker-compose.yml
 install:
 	$(BASE_PYTHON) -m venv .venv
 	$(PY) -m pip install --upgrade pip
-	$(PY) -m pip install --group dev --group ingestion --group retrieval
+	$(PY) -m pip install --group dev --group ingestion --group retrieval --group api
 	$(PY) -m pre_commit install
 
 lint:

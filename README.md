@@ -2,7 +2,7 @@
 
 A voice assistant that answers questions about Indian government schemes in Hindi, Marathi and English, and shows the source for every answer.
 
-> Early development. So far it can collect scheme documents, read them, and find the passages that match a question. It does not write answers yet.
+> Early development. So far it can collect scheme documents, read them, and answer typed questions with sources. There is no voice or web app yet.
 
 ## Setup
 
@@ -48,6 +48,32 @@ make up
 ```
 
 Questions and documents can be in different languages. The first run downloads the BGE-M3 embedding model (0.57 GB, int8) and embeds every chunk on the CPU. Later runs only embed what changed.
+
+## Ask a question
+
+Put a [Groq API key](https://console.groq.com/keys) in `.env` as `GROQ_API_KEY`, then start the service:
+
+```
+.venv/bin/python -m uvicorn backend.rag_service.api:app --port 8001
+```
+
+```
+curl -N http://localhost:8001/answer -H "Content-Type: application/json" \
+    -d '{"question": "How much does PM-KISAN pay?"}'
+```
+
+The answer is streamed as server-sent events:
+
+| Event | Contents |
+| --- | --- |
+| `token` | The next piece of text, with citations such as `[1]` |
+| `sources` | Title, link, pages and text of each cited passage |
+| `done` | Language, whether an answer was found, and any numbers in the answer that are in none of the passages |
+| `error` | `busy` when the request limit is used up, otherwise `unavailable` |
+
+The answer is in the language of the question unless `language` is set to `en`, `hi` or `mr`. If the documents do not hold the answer, it says so. `POST /retrieve` returns only the matching passages.
+
+The question and the passages are sent to Groq. Any OpenAI-compatible API works instead: set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_REASONING_EFFORT`.
 
 ## Layout
 

@@ -1,11 +1,21 @@
 # Every document in the search index. Press releases carry their own title and link.
 
+# The first PM-KISAN guidelines are left out: they limit the scheme to two hectares of land,
+# and that limit ended on 1 June 2019. These releases announce the change.
 [[document]]
-id = "pmkisan-guidelines-hi"
-file = "pdf/hi_pmkisan.json"
+id = "pib-1573023"
+file = "pib/1573023.json"
 scheme = "PM-KISAN"
-title = "प्रधानमंत्री किसान सम्मान निधि (PM-KISAN)"
-source_url = "https://pmkisan.gov.in/Documents/प्रधानमंत्री किसान सम्मान निधि.pdf"
+
+[[document]]
+id = "pib-1573050"
+file = "pib/1573050.json"
+scheme = "PM-KISAN"
+
+[[document]]
+id = "pib-1573068"
+file = "pib/1573068.json"
+scheme = "PM-KISAN"
 
 [[document]]
 id = "pmkisan-22nd-instalment-hi"
