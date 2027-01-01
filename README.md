@@ -1,14 +1,14 @@
 # Vaani
 
-<img src="https://img.shields.io/badge/Python-20262E?style=flat-square&amp;logo=python&amp;logoColor=4B9CD3" alt="Python" height="25">
-<img src="https://img.shields.io/badge/FastAPI-20262E?style=flat-square&amp;logo=fastapi&amp;logoColor=05C7A5" alt="FastAPI" height="25">
-<img src="https://img.shields.io/badge/Pydantic-20262E?style=flat-square&amp;logo=pydantic&amp;logoColor=F0468A" alt="Pydantic" height="25">
-<img src="https://img.shields.io/badge/Qdrant-20262E?style=flat-square&amp;logo=qdrant&amp;logoColor=F2456B" alt="Qdrant" height="25">
-<img src="https://img.shields.io/badge/BGE--M3-20262E?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD21E" alt="BGE-M3" height="25">
-<img src="https://img.shields.io/badge/ONNX_Runtime-20262E?style=flat-square&amp;logo=onnx&amp;logoColor=9DB8D9" alt="ONNX Runtime" height="25">
-<img src="https://img.shields.io/badge/Docker-20262E?style=flat-square&amp;logo=docker&amp;logoColor=2496ED" alt="Docker" height="25">
-<img src="https://img.shields.io/badge/pytest-20262E?style=flat-square&amp;logo=pytest&amp;logoColor=2FB5F0" alt="pytest" height="25">
-<img src="https://img.shields.io/badge/Ruff-20262E?style=flat-square&amp;logo=ruff&amp;logoColor=D7FF64" alt="Ruff" height="25">
+<img src="https://img.shields.io/badge/Python-20262E?style=flat-square&amp;logo=python&amp;logoColor=4B9CD3" alt="Python" width="84">
+<img src="https://img.shields.io/badge/FastAPI-20262E?style=flat-square&amp;logo=fastapi&amp;logoColor=05C7A5" alt="FastAPI" width="86">
+<img src="https://img.shields.io/badge/Pydantic-20262E?style=flat-square&amp;logo=pydantic&amp;logoColor=F0468A" alt="Pydantic" width="94">
+<img src="https://img.shields.io/badge/Qdrant-20262E?style=flat-square&amp;logo=qdrant&amp;logoColor=F2456B" alt="Qdrant" width="84">
+<img src="https://img.shields.io/badge/BGE--M3-20262E?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD21E" alt="BGE-M3" width="91">
+<img src="https://img.shields.io/badge/ONNX_Runtime-20262E?style=flat-square&amp;logo=onnx&amp;logoColor=9DB8D9" alt="ONNX Runtime" width="139">
+<img src="https://img.shields.io/badge/Docker-20262E?style=flat-square&amp;logo=docker&amp;logoColor=2496ED" alt="Docker" width="84">
+<img src="https://img.shields.io/badge/pytest-20262E?style=flat-square&amp;logo=pytest&amp;logoColor=2FB5F0" alt="pytest" width="79">
+<img src="https://img.shields.io/badge/Ruff-20262E?style=flat-square&amp;logo=ruff&amp;logoColor=D7FF64" alt="Ruff" width="64">
 
 A voice assistant that answers questions about Indian government schemes in Hindi, Marathi and English, and shows the source for every answer.
 
