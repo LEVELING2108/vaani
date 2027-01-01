@@ -13,13 +13,13 @@ COMPOSE := docker compose -f infra/docker-compose.yml
 install:
 	$(BASE_PYTHON) -m venv .venv
 	$(PY) -m pip install --upgrade pip
-	$(PY) -m pip install --group dev --group ingestion
+	$(PY) -m pip install --group dev --group ingestion --group retrieval
 	$(PY) -m pre_commit install
 
 lint:
 	$(PY) -m ruff check .
 	$(PY) -m ruff format --check .
-	$(PY) -m mypy ingestion
+	$(PY) -m mypy backend ingestion
 
 format:
 	$(PY) -m ruff check --fix --exit-zero .
