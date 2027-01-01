@@ -1,10 +1,17 @@
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     """Values from the environment or the .env file."""
 
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", env_ignore_empty=True)
 
-    qdrant_url: str = "http://localhost:6333"
+    # not "localhost": Windows tries IPv6 first, which adds two seconds to every request
+    qdrant_url: str = "http://127.0.0.1:6333"
     qdrant_api_key: str | None = None
+
+    groq_api_key: SecretStr | None = None
+    llm_base_url: str = "https://api.groq.com/openai/v1"
+    llm_model: str = "qwen/qwen3.8-27b"
+    llm_reasoning_effort: str = "none"
