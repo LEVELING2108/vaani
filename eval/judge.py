@@ -27,18 +27,29 @@ Use this even when the passages do cover it.
 If the reference is "NONE", the documents do not hold the answer. Then "declined" is the good \
 verdict, also when the answer adds related facts. Use "wrong" if it claims to answer the question.
 
-Then check every claim in the answer against the passages. "supported" is true only if the \
-passages state all of them. Saying that something is not covered needs no support.
+An extra claim about something that was not asked does not change the verdict, also when it \
+is not in the passages.
+
+Then go through the answer one sentence at a time and look up each claim in the passages. List \
+in "unbacked" every claim that they do not say, in the words of the answer. Small ones count \
+too: a number, a condition, "only" where the passages say more, or a link \
+between two facts that the passages do not make. A claim is backed when the passages say the \
+same in other words or in another language. Advice to check other conditions, and saying that \
+something is not covered, need no backing. Use [] if every claim is backed.
 
 Reply with JSON only:
-{"reason": "one or two sentences", "verdict": "right|partly|wrong|declined", \
-"supported": true|false}"""
+{"reason": "one or two sentences", "unbacked": ["claim", ...], \
+"verdict": "right|partly|wrong|declined"}"""
 
 
 class Judgement(BaseModel):
     reason: str
+    unbacked: list[str]
     verdict: Verdict
-    supported: bool
+
+    @property
+    def supported(self) -> bool:
+        return not self.unbacked
 
 
 async def judge(

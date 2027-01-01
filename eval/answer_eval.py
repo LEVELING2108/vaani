@@ -121,7 +121,7 @@ async def score(
         sources = [numbered_passage(number, found[number - 1]) for number in cited]
         judgement = await judge(judging, wording.question, wording.answer, text, sources)
     else:
-        judgement = Judgement(reason="gave no answer", verdict="declined", supported=True)
+        judgement = Judgement(reason="gave no answer", unbacked=[], verdict="declined")
     return Scored(
         fact=fact,
         language=language,
@@ -196,6 +196,7 @@ def details(row: Scored) -> str:
             f"Reference: {wording.answer or 'the documents do not say'}",
             f"Answer: {row.text}",
             f"Judge: {row.judgement.reason}",
+            *(f"Not in the passages: {claim}" for claim in row.judgement.unbacked),
             "",
         ]
     )
