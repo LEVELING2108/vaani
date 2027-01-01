@@ -138,6 +138,10 @@ class ChunkStore:
                 results.append(SearchResult(chunk=chunk, score=point.score))
         return results
 
+    def all_chunks(self) -> list[Chunk]:
+        points, _ = self._client.scroll(COLLECTION, limit=self.count())
+        return [Chunk.model_validate(point.payload) for point in points]
+
     def count(self) -> int:
         return self._client.count(COLLECTION).count
 

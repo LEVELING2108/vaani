@@ -1,0 +1,1499 @@
+# Each [[fact]] is one thing a person could ask, in English, Hindi and Marathi.
+#
+# type      fact, list, yes_no, latest (the answer has changed over time)
+#           or no_answer (the documents do not say, so the assistant must not answer)
+# split     dev for choosing settings, test for the final numbers
+# evidence  the words that prove the answer, per document. Any one of them is enough.
+#
+# See README.md in this folder before adding questions.
+
+# --- PM-KISAN ---
+
+[[fact]]
+id = "pm-kisan-amount"
+scheme = "PM-KISAN"
+type = "fact"
+split = "test"
+[fact.evidence]
+pib-2330414 = ["annual financial assistance of ₹6,000", "₹6,000 annually in three instalments"]
+pib-2330416 = ["प्रति वर्ष 6,000 रुपये की वित्तीय सहायता", "प्रति वर्ष 6,000 रुपये की राशि तीन किस्तों में"]
+pib-2147017 = ["प्रति वर्ष 6,000 रुपये का वित्तीय लाभ"]
+pib-2146932 = ["Rs 6,000/- per year is transferred in three equal instalments"]
+pib-2112399 = ["Rs 6,000/- per year is transferred in three equal instalments"]
+pib-2112599 = ["प्रति वर्ष 6,000 रुपये का वित्तीय लाभ"]
+pib-2010184 = ["Rs. 6000/- per year in three equal instalments"]
+pib-2010304 = ["6000/- रुपये प्रति वर्ष का लाभ"]
+pib-2010353 = ["वर्षाला एकूण सहा हजार रुपयांचा लाभ"]
+pib-1573023 = ["income support of Rs. 6000/-"]
+pib-1573068 = ["प्रति वर्ष 6000 रुपये की आय सहायता"]
+pib-1573050 = ["6000 / - इतके अर्थसहाय्य"]
+pmkisan-22nd-instalment-hi = ["साल में 6,000"]
+[fact.en]
+question = "How much money does a farmer get from PM-KISAN in a year?"
+answer = "₹6,000 a year, paid in three instalments of ₹2,000."
+[fact.hi]
+question = "पीएम किसान में साल भर में कितना पैसा मिलता है?"
+answer = "साल में 6,000 रुपये, 2,000 रुपये की तीन किस्तों में।"
+[fact.mr]
+question = "पीएम किसानमधून वर्षाला किती पैसे मिळतात?"
+answer = "वर्षाला 6,000 रुपये, 2,000 रुपयांच्या तीन हप्त्यांमध्ये."
+
+[[fact]]
+id = "pm-kisan-large-farm"
+scheme = "PM-KISAN"
+type = "yes_no"
+split = "dev"
+[fact.evidence]
+pib-1573023 = ["all land holding eligible farmer families"]
+pib-1573068 = ["अब इसका दायरा बढ़ा दिया गया है"]
+pib-1573050 = ["सर्व पात्र शेतकरी कुटुंबांना", "आज याची व्याप्ती वाढवण्यात आली"]
+pib-1575610 = ["All landholder farmers’ families in the country are eligible"]
+[fact.en]
+question = "I own four hectares of farm land. Can I still get PM-KISAN?"
+answer = "Yes. The two hectare limit was removed in 2019, so the size of the farm does not matter. The other exclusions still apply."
+[fact.hi]
+question = "मेरे पास चार हेक्टेयर खेती की ज़मीन है, क्या मुझे पीएम किसान का पैसा मिल सकता है?"
+answer = "हाँ। दो हेक्टेयर की सीमा 2019 में हटा दी गई थी, इसलिए ज़मीन के आकार से फ़र्क नहीं पड़ता। बाकी अपवर्जन की शर्तें लागू रहती हैं।"
+[fact.mr]
+question = "माझ्याकडे चार हेक्टर शेती आहे, मला पीएम किसानचा लाभ मिळेल का?"
+answer = "होय. दोन हेक्टरची मर्यादा 2019 मध्ये काढली, त्यामुळे जमिनीच्या आकाराने फरक पडत नाही. वगळण्याचे इतर निकष मात्र लागू राहतात."
+
+[[fact]]
+id = "pm-kisan-government-job"
+scheme = "PM-KISAN"
+type = "yes_no"
+split = "test"
+[fact.evidence]
+pib-1575610 = ["All serving or retired officers and employees of Central/ State Government"]
+pib-2330414 = ["These include income tax payers, government employees"]
+pib-2330416 = ["आयकरदाता, सरकारी कर्मचारी"]
+pib-2112399 = ["income tax payees, employees of PSUs, State/Central Govt."]
+pib-2112599 = ["आयकर दाता, पीएसयू के कर्मचारी"]
+pmkisan-22nd-instalment-hi = ["आयकर दाताओं, सरकारी कर्मचारियों"]
+[fact.en]
+question = "My wife is a clerk in a state government office and we have farm land. Can our family take PM-KISAN?"
+answer = "No. A family with a serving government employee is excluded, unless the job is Multi Tasking Staff, Class IV or Group D."
+[fact.hi]
+question = "मेरी पत्नी राज्य सरकार के दफ़्तर में क्लर्क है और हमारे पास खेत है, क्या हमारा परिवार पीएम किसान ले सकता है?"
+answer = "नहीं। जिस परिवार में कोई सरकारी कर्मचारी है वह बाहर है, सिवाय मल्टी टास्किंग स्टाफ, चतुर्थ श्रेणी या ग्रुप डी कर्मचारी के।"
+[fact.mr]
+question = "माझी बायको राज्य सरकारी कार्यालयात लिपिक आहे आणि आमची शेती आहे, आमच्या कुटुंबाला पीएम किसान मिळेल का?"
+answer = "नाही. कुटुंबात सरकारी कर्मचारी असल्यास लाभ मिळत नाही. मल्टी टास्किंग स्टाफ, चतुर्थ श्रेणी आणि गट ड कर्मचारी याला अपवाद आहेत."
+
+[[fact]]
+id = "pm-kisan-group-d"
+scheme = "PM-KISAN"
+type = "yes_no"
+split = "test"
+[fact.evidence]
+pib-1575610 = ["regular employees of the Local Bodies (Excluding Multi Tasking Staff / Class IV/Group D employees)"]
+[fact.en]
+question = "I am a Group D employee in a government office and I also farm. Can I still get PM-KISAN?"
+answer = "Yes, the job is not a problem. Multi Tasking Staff, Class IV and Group D employees are exempt from the rule that excludes government employees."
+[fact.hi]
+question = "मैं सरकारी दफ़्तर में ग्रुप डी कर्मचारी हूँ और खेती भी करता हूँ, क्या मुझे पीएम किसान मिल सकता है?"
+answer = "हाँ, नौकरी रुकावट नहीं है। मल्टी टास्किंग स्टाफ, चतुर्थ श्रेणी और ग्रुप डी कर्मचारी सरकारी कर्मचारियों वाले अपवर्जन में नहीं आते।"
+[fact.mr]
+question = "मी सरकारी कार्यालयात गट ड कर्मचारी आहे आणि शेतीही करतो, मला पीएम किसान मिळू शकते का?"
+answer = "होय, नोकरीची अडचण नाही. मल्टी टास्किंग स्टाफ, चतुर्थ श्रेणी आणि गट ड कर्मचारी सरकारी कर्मचाऱ्यांच्या वगळणीत येत नाहीत."
+
+[[fact]]
+id = "pm-kisan-pensioner"
+scheme = "PM-KISAN"
+type = "yes_no"
+split = "dev"
+[fact.evidence]
+pib-1575610 = ["whose monthly pension is Rs.10,000/-or more"]
+[fact.en]
+question = "My father is retired and gets a pension of 15,000 rupees a month. Can he get PM-KISAN for his land?"
+answer = "No. Retired pensioners getting ₹10,000 a month or more are excluded, unless they retired from Multi Tasking Staff, Class IV or Group D posts."
+[fact.hi]
+question = "मेरे पिताजी रिटायर हैं और उन्हें महीने की 15,000 रुपये पेंशन मिलती है, क्या उन्हें पीएम किसान मिलेगा?"
+answer = "नहीं। 10,000 रुपये या उससे ज़्यादा मासिक पेंशन पाने वाले बाहर हैं, सिवाय उनके जो मल्टी टास्किंग स्टाफ, चतुर्थ श्रेणी या ग्रुप डी से रिटायर हुए हों।"
+[fact.mr]
+question = "माझे वडील निवृत्त आहेत आणि त्यांना महिन्याला 15,000 रुपये पेन्शन मिळते, त्यांना पीएम किसान मिळेल का?"
+answer = "नाही. महिन्याला 10,000 रुपये किंवा जास्त पेन्शन असलेले वगळले आहेत. मल्टी टास्किंग स्टाफ, चतुर्थ श्रेणी किंवा गट ड मधून निवृत्त झालेले याला अपवाद आहेत."
+
+[[fact]]
+id = "pm-kisan-doctor"
+scheme = "PM-KISAN"
+type = "yes_no"
+split = "test"
+[fact.evidence]
+pib-1575610 = ["Professionals like Doctors, Engineers, Lawyers"]
+[fact.en]
+question = "I am a doctor with my own clinic and I inherited some farm land. Am I allowed to take PM-KISAN?"
+answer = "No. Doctors registered with a professional body and practising are excluded."
+[fact.hi]
+question = "मैं डॉक्टर हूँ, अपना क्लिनिक चलाता हूँ और गाँव में पुश्तैनी खेत है, क्या मैं पीएम किसान ले सकता हूँ?"
+answer = "नहीं। पंजीकृत और प्रैक्टिस करने वाले डॉक्टर इस योजना से बाहर हैं।"
+[fact.mr]
+question = "मी डॉक्टर आहे, माझा दवाखाना आहे आणि गावी वडिलोपार्जित शेती आहे, मला पीएम किसान घेता येईल का?"
+answer = "नाही. नोंदणीकृत आणि व्यवसाय करणारे डॉक्टर या योजनेतून वगळले आहेत."
+
+[[fact]]
+id = "pm-kisan-income-tax"
+scheme = "PM-KISAN"
+type = "yes_no"
+split = "test"
+[fact.evidence]
+pib-1575610 = ["All Persons who paid Income Tax in last assessment year"]
+pib-2330414 = ["These include income tax payers, government employees"]
+pib-2330416 = ["आयकरदाता, सरकारी कर्मचारी"]
+pib-2112399 = ["income tax payees, employees of PSUs, State/Central Govt."]
+pib-2112599 = ["आयकर दाता, पीएसयू के कर्मचारी"]
+pmkisan-22nd-instalment-hi = ["आयकर दाताओं, सरकारी कर्मचारियों"]
+[fact.en]
+question = "I paid income tax last year. Will I get the PM-KISAN money?"
+answer = "No. People who paid income tax in the last assessment year are excluded."
+[fact.hi]
+question = "पिछले साल मैंने इनकम टैक्स भरा था, क्या मुझे पीएम किसान का पैसा मिलेगा?"
+answer = "नहीं। पिछले आकलन वर्ष में आयकर देने वाले लोग इस योजना से बाहर हैं।"
+[fact.mr]
+question = "मागच्या वर्षी मी इन्कम टॅक्स भरला होता, मला पीएम किसानचे पैसे मिळतील का?"
+answer = "नाही. मागील आकारणी वर्षात प्राप्तिकर भरणारे लोक या योजनेतून वगळले आहेत."
+
+[[fact]]
+id = "pm-kisan-latest-instalment"
+scheme = "PM-KISAN"
+type = "latest"
+split = "dev"
+[fact.evidence]
+pib-2330414 = ["(PM-KISAN) on 30 October 2026, at Banaskantha"]
+pib-2330416 = ["30 अक्टूबर 2026 को गुजरात के बनासकांठा में"]
+[fact.en]
+question = "When was the most recent PM-KISAN instalment paid?"
+answer = "The 24th instalment was released on 30 October 2026 at Banaskantha, Gujarat."
+[fact.hi]
+question = "पीएम किसान की सबसे नई किस्त कब आई?"
+answer = "24वीं किस्त 30 अक्टूबर 2026 को गुजरात के बनासकांठा से जारी हुई।"
+[fact.mr]
+question = "पीएम किसानचा सगळ्यात अलीकडचा हप्ता कधी आला?"
+answer = "24 वा हप्ता 30 ऑक्टोबर 2026 रोजी गुजरातमधील बनासकांठा येथून जारी झाला."
+
+[[fact]]
+id = "pm-kisan-16th-instalment"
+scheme = "PM-KISAN"
+type = "fact"
+split = "test"
+[fact.evidence]
+pib-2010184 = ["16th instalment from Yavatmal"]
+pib-2010304 = ["यवतमाल से योजना की 16वीं किस्त"]
+pib-2010353 = ["यवतमाळ येथे पंतप्रधान नरेंद्र मोदी यांनी या योजनेतील लाभाचा 16 वा हप्ता"]
+[fact.en]
+question = "From which place was the 16th instalment of PM-KISAN released?"
+answer = "From Yavatmal in Maharashtra."
+[fact.hi]
+question = "पीएम किसान की 16वीं किस्त कहाँ से जारी की गई थी?"
+answer = "महाराष्ट्र के यवतमाल से।"
+[fact.mr]
+question = "पीएम किसानचा 16 वा हप्ता कुठून जारी केला होता?"
+answer = "महाराष्ट्रातील यवतमाळ येथून."
+
+[[fact]]
+id = "pm-kisan-requirements"
+scheme = "PM-KISAN"
+type = "list"
+split = "test"
+[fact.evidence]
+pib-2330414 = ["link their bank accounts to Aadhaar and complete e-KYC verification"]
+pib-2330416 = ["बैंक खातों को आधार से लिंक करना और ई-केवाईसी सत्यापन पूरा करना"]
+pib-2112399 = ["Land seeding, Aadhaar-based payments, and e-KYC were progressively made mandatory", "land seeding, Aadhaar based payment and eKYC have been made mandatory"]
+pib-2112599 = ["भूमि बीजारोपण, आधार-आधारित भुगतान और ई-केवाईसी को क्रमिक रूप से अनिवार्य"]
+pmkisan-22nd-instalment-hi = ["बैंक खातों को आधार से जोड़ने और ई-केवाईसी सत्यापन पूरा करने के बाद"]
+[fact.en]
+question = "What do I have to complete before PM-KISAN money can come to my account?"
+answer = "Your land records must be entered on the PM-KISAN portal, your bank account linked to Aadhaar, and e-KYC completed."
+[fact.hi]
+question = "पीएम किसान का पैसा खाते में आने के लिए कौन-कौन से काम पूरे होने चाहिए?"
+answer = "ज़मीन का रिकॉर्ड पीएम किसान पोर्टल पर दर्ज हो, बैंक खाता आधार से जुड़ा हो और ई-केवाईसी पूरी हो।"
+[fact.mr]
+question = "पीएम किसानचे पैसे खात्यात येण्यासाठी कोणत्या गोष्टी पूर्ण कराव्या लागतात?"
+answer = "जमिनीची नोंद पीएम किसान पोर्टलवर असावी, बँक खाते आधारशी जोडलेले असावे आणि ई-केवायसी पूर्ण असावी."
+
+[[fact]]
+id = "pm-kisan-ekyc-ways"
+scheme = "PM-KISAN"
+type = "list"
+split = "dev"
+[fact.evidence]
+pib-2330414 = ["Farmers can complete e-KYC using"]
+pib-2330416 = ["ओटीपी-आधारित प्रमाणीकरण - बायोमेट्रिक प्रमाणीकरण"]
+pmkisan-22nd-instalment-hi = ["ओटीपी-आधारित प्रमाणीकरण e बायोमेट्रिक प्रमाणीकरण"]
+[fact.en]
+question = "In what ways can I do my e-KYC for PM-KISAN?"
+answer = "By OTP, by biometrics, or by face authentication."
+[fact.hi]
+question = "पीएम किसान की ई-केवाईसी किन-किन तरीकों से हो सकती है?"
+answer = "ओटीपी से, बायोमेट्रिक से या चेहरे की पहचान से।"
+[fact.mr]
+question = "पीएम किसानची ई-केवायसी कोणकोणत्या पद्धतीने करता येते?"
+answer = "ओटीपी, बायोमेट्रिक किंवा चेहऱ्याची ओळख या पद्धतीने."
+
+[[fact]]
+id = "pm-kisan-extension"
+scheme = "PM-KISAN"
+type = "latest"
+split = "test"
+[fact.evidence]
+pib-2330414 = ["from 2026-27 to 2030-31", "continuation until 2030-31, backed by", "approved continuation until 2030-31"]
+pib-2330416 = ["वर्ष 2026-27 से वर्ष 2030-31 तक जारी", "वर्ष 2030-31 तक जारी रखने के लिए", "वर्ष 2030-31 तक योजना को जारी रखने"]
+[fact.en]
+question = "Until which year will PM-KISAN continue?"
+answer = "Until 2030-31. The Cabinet approved this in July 2026."
+[fact.hi]
+question = "पीएम किसान योजना किस साल तक चलेगी?"
+answer = "2030-31 तक। केंद्रीय मंत्रिमंडल ने जुलाई 2026 में इसकी मंज़ूरी दी।"
+[fact.mr]
+question = "पीएम किसान योजना कोणत्या वर्षापर्यंत चालू राहणार आहे?"
+answer = "2030-31 पर्यंत. केंद्रीय मंत्रिमंडळाने जुलै 2026 मध्ये याला मंजुरी दिली."
+
+[[fact]]
+id = "pm-kisan-chatbot-languages"
+scheme = "PM-KISAN"
+type = "latest"
+split = "test"
+[fact.evidence]
+pib-2330414 = ["24/7 assistance in 11 major languages"]
+pib-2330416 = ["11 प्रमुख भाषाओं"]
+pib-2146932 = ["currently operates in 11 languages"]
+pib-2147017 = ["वर्तमान में 11 भाषाओं"]
+pmkisan-22nd-instalment-hi = ["11 मुख्य भाषाओं"]
+[fact.en]
+question = "How many languages does the Kisan e-Mitra chatbot work in now?"
+answer = "Eleven. Kannada was added to the earlier ten."
+[fact.hi]
+question = "किसान ई-मित्र चैटबॉट अब कितनी भाषाओं में चलता है?"
+answer = "11 भाषाओं में। पहले यह 10 भाषाओं में था।"
+[fact.mr]
+question = "किसान ई-मित्र चॅटबॉट आता किती भाषांमध्ये चालतो?"
+answer = "11 भाषांमध्ये. आधी तो 10 भाषांमध्ये होता."
+
+[[fact]]
+id = "pm-kisan-registration"
+scheme = "PM-KISAN"
+type = "list"
+split = "dev"
+[fact.evidence]
+pib-2330414 = ["farmer registration through the PM-KISAN portal, mobile app, or Common Service Centres", "The application enables farmers to undertake self-registration"]
+pib-2330416 = ["पीएम-किसान पोर्टल, मोबाइल ऐप या कॉमन सर्विस सेंटर (सीएससी) के माध्यम से किसानों के पंजीकरण", "इस एप्लिकेशन के माध्यम से किसान स्वयं पंजीकरण कर सकते हैं"]
+pib-2112399 = ["offering services like self-registration"]
+pib-2112599 = ["जो स्व-पंजीकरण, लाभ की स्थिति पर नज़र रखने"]
+pmkisan-22nd-instalment-hi = ["यह ऐप किसानों को स्वयं-पंजीकरण करने", "वेब पोर्टल, लाभार्थियों के पंजीकरण"]
+[fact.en]
+question = "Where can a new farmer register for PM-KISAN?"
+answer = "On the PM-KISAN portal, in the mobile app, or at a Common Service Centre (CSC)."
+[fact.hi]
+question = "नया किसान पीएम किसान के लिए पंजीकरण कहाँ करा सकता है?"
+answer = "पीएम किसान पोर्टल पर, मोबाइल ऐप में या कॉमन सर्विस सेंटर (सीएससी) पर।"
+[fact.mr]
+question = "नवीन शेतकऱ्याने पीएम किसानसाठी नोंदणी कुठे करायची?"
+answer = "पीएम किसान पोर्टलवर, मोबाईल ॲपमध्ये किंवा कॉमन सर्व्हिस सेंटरवर (सीएससी)."
+
+[[fact]]
+id = "pm-kisan-complaint"
+scheme = "PM-KISAN"
+type = "fact"
+split = "test"
+[fact.evidence]
+pib-2330414 = ["grievances through the PM-KISAN portal and the Centralized Public Grievance"]
+pib-2330416 = ["किसान पीएम-किसान पोर्टल और केंद्रीकृत लोक शिकायत निवारण एवं निगरानी प्रणाली"]
+pib-2146932 = ["There is a dedicated grievance module on the PM-KISAN Portal"]
+pib-2147017 = ["पीएम-किसान पोर्टल पर एक समर्पित शिकायत मॉड्यूल"]
+pib-2112399 = ["a robust grievance redressal system was established on the portal"]
+pib-2112599 = ["पोर्टल पर एक मज़बूत शिकायत निवारण प्रणाली"]
+pib-2010184 = ["farmers can register their grievances on the PM-KISAN portal"]
+pib-2010304 = ["किसान अपनी शिकायतें पीएम-किसान पोर्टल पर दर्ज कर सकते हैं"]
+pib-2010353 = ["पीएम - किसान पोर्टलवर शेतकरी त्यांच्या तक्रारी नोंदवू शकतात"]
+pmkisan-22nd-instalment-hi = ["केंद्रीकृत लोक शिकायत निवारण और निगरानी प्रणाली के माध्यम से अपनी शिकायतें दर्ज"]
+[fact.en]
+question = "My PM-KISAN instalment did not arrive. Where do I complain?"
+answer = "Use the grievance section of the PM-KISAN portal, or the CPGRAMS portal."
+[fact.hi]
+question = "मेरी पीएम किसान की किस्त नहीं आई, शिकायत कहाँ करूँ?"
+answer = "पीएम किसान पोर्टल के शिकायत मॉड्यूल में या सीपीजीआरएएमएस पोर्टल पर।"
+[fact.mr]
+question = "माझा पीएम किसानचा हप्ता आला नाही, तक्रार कुठे करू?"
+answer = "पीएम किसान पोर्टलवरील तक्रार विभागात किंवा सीपीग्राम्स पोर्टलवर."
+
+# --- PMAY-G ---
+
+[[fact]]
+id = "pmay-g-amount-plains"
+scheme = "PMAY-G"
+type = "fact"
+split = "test"
+[fact.evidence]
+pmayg-hi = ["यूनिट सहायता : मैदानी क्षेत्रों"]
+[fact.en]
+question = "How much money does the government give to build a village house in the plains under PM Awas?"
+answer = "₹1.20 lakh."
+[fact.hi]
+question = "मैदानी इलाके में पीएम आवास ग्रामीण का घर बनाने के लिए कितना पैसा मिलता है?"
+answer = "1.20 लाख रुपये।"
+[fact.mr]
+question = "सपाट भागात पीएम आवास ग्रामीणमधून घर बांधायला किती पैसे मिळतात?"
+answer = "1.20 लाख रुपये."
+
+[[fact]]
+id = "pmay-g-amount-hills"
+scheme = "PMAY-G"
+type = "fact"
+split = "dev"
+[fact.evidence]
+pmayg-hi = ["हिमाचल प्रदेश और उत्तराखंड सहित"]
+[fact.en]
+question = "I live in a village in Uttarakhand. What will I get for a house under PMAY-Gramin?"
+answer = "₹1.30 lakh, the rate for hilly states, if you are eligible."
+[fact.hi]
+question = "मैं उत्तराखंड के गाँव में रहता हूँ, पीएम आवास ग्रामीण में घर के लिए कितनी रकम मिलेगी?"
+answer = "पात्र होने पर 1.30 लाख रुपये, जो पहाड़ी राज्यों की दर है।"
+[fact.mr]
+question = "मी उत्तराखंडमधील गावात राहतो, पीएम आवास ग्रामीणमध्ये घरासाठी किती रक्कम मिळेल?"
+answer = "पात्र असल्यास 1.30 लाख रुपये. हा डोंगराळ राज्यांसाठीचा दर आहे."
+
+[[fact]]
+id = "pmay-g-house-size"
+scheme = "PMAY-G"
+type = "fact"
+split = "test"
+[fact.evidence]
+pmayg-hi = ["कम से कम 25 वर्ग मीटर होना चाहिए"]
+[fact.en]
+question = "What is the minimum size of a house built under PMAY-Gramin?"
+answer = "25 square metres, including a clean cooking area."
+[fact.hi]
+question = "पीएम आवास ग्रामीण का घर कम से कम कितना बड़ा होना चाहिए?"
+answer = "कम से कम 25 वर्ग मीटर, जिसमें खाना पकाने की साफ़ जगह भी शामिल है।"
+[fact.mr]
+question = "पीएम आवास ग्रामीणचे घर किमान किती मोठे असावे?"
+answer = "किमान 25 चौरस मीटर, त्यात स्वयंपाकाची स्वच्छ जागाही येते."
+
+[[fact]]
+id = "pmay-g-toilet"
+scheme = "PMAY-G"
+type = "fact"
+split = "test"
+[fact.evidence]
+pmayg-hi = ["शौचालय निर्माण के लिए 12,000 रुपये"]
+[fact.en]
+question = "Do people getting a PMAY-Gramin house also get money for a toilet, and how much?"
+answer = "Yes, ₹12,000 through Swachh Bharat Mission-Gramin or MGNREGS."
+[fact.hi]
+question = "पीएम आवास ग्रामीण के घर के साथ शौचालय के लिए अलग से कितना पैसा मिलता है?"
+answer = "12,000 रुपये, स्वच्छ भारत मिशन-ग्रामीण या मनरेगा के माध्यम से।"
+[fact.mr]
+question = "पीएम आवास ग्रामीणच्या घरासोबत शौचालयासाठी वेगळे किती पैसे मिळतात?"
+answer = "12,000 रुपये, स्वच्छ भारत मिशन-ग्रामीण किंवा मनरेगातून."
+
+[[fact]]
+id = "pmay-g-car"
+scheme = "PMAY-G"
+type = "yes_no"
+split = "dev"
+[fact.evidence]
+pib-2080091 = ["Motorised three/four-wheeler"]
+pib-2081885 = ["मोटर चालित तीन/चार पहिया वाहन"]
+[fact.en]
+question = "We have an old car. Can we still get a PMAY-Gramin house?"
+answer = "No. A household with a motorised three or four-wheeler is excluded."
+[fact.hi]
+question = "हमारे पास एक पुरानी कार है, क्या हमें पीएम आवास ग्रामीण का घर मिल सकता है?"
+answer = "नहीं। जिस परिवार के पास मोटर वाला तीन या चार पहिया वाहन है वह बाहर है।"
+[fact.mr]
+question = "आमच्याकडे जुनी कार आहे, आम्हाला पीएम आवास ग्रामीणचे घर मिळेल का?"
+answer = "नाही. मोटार असलेले तीनचाकी किंवा चारचाकी वाहन असलेले कुटुंब वगळले जाते."
+
+[[fact]]
+id = "pmay-g-motorbike"
+scheme = "PMAY-G"
+type = "yes_no"
+split = "test"
+[fact.evidence]
+pib-2080091 = ["mechanised two wheelers, mechanised fishing boat, landline phone and refrigerator have been deleted"]
+pib-2081885 = ["मशीनीकृत दोपहिया वाहन, मशीनीकृत मछली पकड़ने वाली नाव"]
+[fact.en]
+question = "I own a motorcycle and a fridge. Will that disqualify me from PMAY-Gramin?"
+answer = "No. The conditions about two-wheelers and refrigerators have been removed."
+[fact.hi]
+question = "मेरे पास मोटरसाइकिल और फ्रिज है, क्या इस वजह से पीएम आवास ग्रामीण से नाम कट जाएगा?"
+answer = "नहीं। दोपहिया वाहन और रेफ्रिजरेटर वाली शर्तें हटा दी गई हैं।"
+[fact.mr]
+question = "माझ्याकडे मोटारसायकल आणि फ्रिज आहे, त्यामुळे पीएम आवास ग्रामीणमधून मी अपात्र ठरेन का?"
+answer = "नाही. दुचाकी आणि रेफ्रिजरेटरबाबतच्या अटी काढून टाकल्या आहेत."
+
+[[fact]]
+id = "pmay-g-irrigated-land"
+scheme = "PMAY-G"
+type = "yes_no"
+split = "test"
+[fact.evidence]
+pib-2080091 = ["Own 2.5 acres or more of irrigated land"]
+pib-2081885 = ["2.5 एकड़ या उससे अधिक सिंचित भूमि"]
+[fact.en]
+question = "Our family has three acres of irrigated land. Are we eligible for PMAY-Gramin?"
+answer = "No. Owning 2.5 acres or more of irrigated land excludes a household."
+[fact.hi]
+question = "हमारे परिवार के पास तीन एकड़ सिंचित ज़मीन है, क्या हम पीएम आवास ग्रामीण के लिए पात्र हैं?"
+answer = "नहीं। 2.5 एकड़ या उससे ज़्यादा सिंचित ज़मीन वाला परिवार बाहर है।"
+[fact.mr]
+question = "आमच्या कुटुंबाकडे तीन एकर बागायती जमीन आहे, आम्ही पीएम आवास ग्रामीणसाठी पात्र आहोत का?"
+answer = "नाही. 2.5 एकर किंवा त्याहून जास्त सिंचित जमीन असलेले कुटुंब वगळले जाते."
+
+[[fact]]
+id = "pmay-g-salary"
+scheme = "PMAY-G"
+type = "latest"
+split = "dev"
+[fact.evidence]
+pib-2080091 = ["earning more than Rs.15,000 per month", "Rs 10000 per month to Rs 15000"]
+pib-2081885 = ["जो 15,000 रुपये प्रति माह से अधिक कमाता है", "10000 रुपये प्रति माह से बढ़ाकर 15000 रुपये"]
+[fact.en]
+question = "What is the most a family member can earn in a month if we want a PMAY-Gramin house?"
+answer = "₹15,000. If any member earns more than that, the household is excluded. The limit used to be ₹10,000."
+[fact.hi]
+question = "पीएम आवास ग्रामीण के लिए परिवार के किसी सदस्य की महीने की कमाई ज़्यादा से ज़्यादा कितनी हो सकती है?"
+answer = "15,000 रुपये। इससे ज़्यादा कमाने वाला सदस्य हो तो परिवार बाहर है। पहले यह सीमा 10,000 रुपये थी।"
+[fact.mr]
+question = "पीएम आवास ग्रामीणसाठी कुटुंबातील एखाद्याची महिन्याची कमाई जास्तीत जास्त किती चालते?"
+answer = "15,000 रुपये. यापेक्षा जास्त कमावणारा सदस्य असल्यास कुटुंब वगळले जाते. आधी ही मर्यादा 10,000 रुपये होती."
+
+[[fact]]
+id = "pmay-g-kisan-credit-card"
+scheme = "PMAY-G"
+type = "yes_no"
+split = "test"
+[fact.evidence]
+pib-2080091 = ["Kisan Credit Card with credit limit of Rs."]
+pib-2081885 = ["50,000 रुपये या उससे अधिक की क्रेडिट सीमा वाला किसान क्रेडिट कार्ड"]
+[fact.en]
+question = "I have a Kisan Credit Card with a limit of one lakh rupees. Can I get a PMAY-Gramin house?"
+answer = "No. A Kisan Credit Card limit of ₹50,000 or more excludes the household."
+[fact.hi]
+question = "मेरे किसान क्रेडिट कार्ड की सीमा एक लाख रुपये है, क्या मुझे पीएम आवास ग्रामीण का घर मिलेगा?"
+answer = "नहीं। 50,000 रुपये या उससे ज़्यादा सीमा वाला किसान क्रेडिट कार्ड होने पर परिवार बाहर है।"
+[fact.mr]
+question = "माझ्या किसान क्रेडिट कार्डची मर्यादा एक लाख रुपये आहे, मला पीएम आवास ग्रामीणचे घर मिळेल का?"
+answer = "नाही. 50,000 रुपये किंवा जास्त मर्यादेचे किसान क्रेडिट कार्ड असल्यास कुटुंब वगळले जाते."
+
+[[fact]]
+id = "pmay-g-sc-st-share"
+scheme = "PMAY-G"
+type = "fact"
+split = "test"
+[fact.evidence]
+pmayg-hi = ["कम से कम 60 प्रतिशत लक्ष्य अनुसूचित जाति/अनुसूचित जनजाति"]
+[fact.en]
+question = "What share of PMAY-Gramin houses is kept for SC and ST families?"
+answer = "At least 60 percent of the national target."
+[fact.hi]
+question = "पीएम आवास ग्रामीण में एससी-एसटी परिवारों के लिए कितने प्रतिशत घर रखे जाते हैं?"
+answer = "राष्ट्रीय स्तर पर कम से कम 60 प्रतिशत लक्ष्य।"
+[fact.mr]
+question = "पीएम आवास ग्रामीणमध्ये अनुसूचित जाती-जमातीच्या कुटुंबांसाठी किती टक्के घरे राखीव असतात?"
+answer = "राष्ट्रीय पातळीवर किमान 60 टक्के उद्दिष्ट."
+
+[[fact]]
+id = "pmay-g-end-year"
+scheme = "PMAY-G"
+type = "fact"
+split = "dev"
+[fact.evidence]
+pmayg-hi = ["(वित्त वर्ष 2024-25 से वित्त वर्ष 2028-29)", "2028-29 तक इसके विस्तार", "वर्तमान चरण (2024-29)", "अगले चरण (2024-29)"]
+pib-2080091 = ["during FY 2024-25 to FY 2028-29 under PMAY-G"]
+pib-2081885 = ["वित्त वर्ष 2024-25 से वित्त वर्ष 2028-29 के दौरान"]
+[fact.en]
+question = "Till when will the government keep building houses under PMAY-Gramin?"
+answer = "Until the financial year 2028-29, with two crore more houses."
+[fact.hi]
+question = "पीएम आवास ग्रामीण के घर कब तक बनते रहेंगे?"
+answer = "वित्त वर्ष 2028-29 तक, दो करोड़ अतिरिक्त घरों के लक्ष्य के साथ।"
+[fact.mr]
+question = "पीएम आवास ग्रामीणची घरे कधीपर्यंत बांधली जाणार आहेत?"
+answer = "आर्थिक वर्ष 2028-29 पर्यंत, आणखी दोन कोटी घरांच्या उद्दिष्टासह."
+
+[[fact]]
+id = "pmay-g-self-survey"
+scheme = "PMAY-G"
+type = "yes_no"
+split = "test"
+[fact.evidence]
+pmayg-hi = ["“स्व-सर्वेक्षण” सुविधा उपलब्ध है"]
+[fact.en]
+question = "Can I fill in the PMAY-Gramin survey for my own family on my phone?"
+answer = "Yes. The Awaas+ 2024 app has a self-survey for eligible households, and it also works offline."
+[fact.hi]
+question = "क्या मैं अपने परिवार का पीएम आवास ग्रामीण सर्वे खुद मोबाइल से कर सकता हूँ?"
+answer = "हाँ। आवास+ 2024 ऐप में पात्र परिवारों के लिए स्व-सर्वेक्षण की सुविधा है, और यह ऑफलाइन भी चलता है।"
+[fact.mr]
+question = "मी माझ्या कुटुंबाचा पीएम आवास ग्रामीण सर्व्हे स्वतः मोबाईलवरून करू शकतो का?"
+answer = "होय. आवास+ 2024 ॲपमध्ये पात्र कुटुंबांसाठी स्व-सर्वेक्षणाची सोय आहे आणि ते ऑफलाईनही चालते."
+
+[[fact]]
+id = "pmay-g-list-check"
+scheme = "PMAY-G"
+type = "fact"
+split = "test"
+[fact.evidence]
+pmayg-hi = ["सूचियों का सत्यापन संबंधित ग्राम सभाओं द्वारा किया जाता है"]
+[fact.en]
+question = "Who checks the list of families chosen for PMAY-Gramin in the village?"
+answer = "The Gram Sabha verifies the list, and an appeal process follows."
+[fact.hi]
+question = "गाँव में पीएम आवास ग्रामीण की सूची की जाँच कौन करता है?"
+answer = "ग्राम सभा सूची का सत्यापन करती है, उसके बाद अपील की प्रक्रिया होती है।"
+[fact.mr]
+question = "गावात पीएम आवास ग्रामीणची यादी कोण तपासते?"
+answer = "ग्रामसभा यादीची पडताळणी करते, त्यानंतर अपील करता येते."
+
+# --- PMFBY ---
+
+[[fact]]
+id = "pmfby-premium-kharif"
+scheme = "PMFBY"
+type = "fact"
+split = "test"
+[fact.evidence]
+pmfby-2026-hi = ["किसान खरीफ फसलों के लिए अधिकतम 2%"]
+pmfby-2025-hi = ["अधिकतम प्रीमियम 2 प्रतिशत होगा", "किसान को केवल 800 रुपये (2 प्रतिशत)"]
+[fact.en]
+question = "How much premium does a farmer pay to insure a kharif crop?"
+answer = "At most 2 percent of the sum insured."
+[fact.hi]
+question = "खरीफ की फसल का बीमा कराने पर किसान को कितना प्रीमियम देना पड़ता है?"
+answer = "बीमित राशि का अधिकतम 2 प्रतिशत।"
+[fact.mr]
+question = "खरीप पिकाचा विमा काढताना शेतकऱ्याला किती प्रीमियम भरावा लागतो?"
+answer = "विमा रकमेच्या जास्तीत जास्त 2 टक्के."
+
+[[fact]]
+id = "pmfby-premium-rabi"
+scheme = "PMFBY"
+type = "fact"
+split = "dev"
+[fact.evidence]
+pmfby-2026-hi = ["किसान खरीफ फसलों के लिए अधिकतम 2%"]
+pmfby-2025-hi = ["यह 1.5 प्रतिशत है और वार्षिक वाणिज्यिक"]
+[fact.en]
+question = "I am sowing wheat this rabi season. What rate will I pay for crop insurance?"
+answer = "1.5 percent of the sum insured, the rate for rabi food grains and oilseeds."
+[fact.hi]
+question = "इस रबी में गेहूँ बो रहा हूँ, फसल बीमा का प्रीमियम किस दर से लगेगा?"
+answer = "बीमित राशि का 1.5 प्रतिशत, जो रबी के अनाज और तिलहन की दर है।"
+[fact.mr]
+question = "या रब्बी हंगामात गहू पेरतोय, पीक विम्याचा प्रीमियम किती टक्के लागेल?"
+answer = "विमा रकमेच्या 1.5 टक्के. हा रब्बी अन्नधान्य आणि तेलबियांचा दर आहे."
+
+[[fact]]
+id = "pmfby-premium-horticulture"
+scheme = "PMFBY"
+type = "fact"
+split = "test"
+[fact.evidence]
+pmfby-2026-hi = ["बागवानी फसलों के लिए अधिकतम प्रीमियम 5% है"]
+pmfby-2025-hi = ["बागवानी फसलों के लिए यह 5 प्रतिशत होगा"]
+[fact.en]
+question = "What is the highest crop insurance premium for fruit and other horticulture crops?"
+answer = "5 percent of the sum insured."
+[fact.hi]
+question = "बागवानी और नकदी फसलों के बीमा पर किसान को अधिकतम कितना प्रीमियम देना होता है?"
+answer = "बीमित राशि का 5 प्रतिशत।"
+[fact.mr]
+question = "फळबाग आणि नगदी पिकांच्या विम्यासाठी जास्तीत जास्त किती प्रीमियम असतो?"
+answer = "विमा रकमेच्या 5 टक्के."
+
+[[fact]]
+id = "pmfby-helpline"
+scheme = "PMFBY"
+type = "fact"
+split = "test"
+[fact.evidence]
+pmfby-2026-hi = ["टोल-फ्री हेल्पलाइन (14447)"]
+pmfby-2025-hi = ["टोल-फ्री नंबर 14447"]
+[fact.en]
+question = "Which phone number should I call for a problem with my crop insurance?"
+answer = "14447, the toll-free Krishi Rakshak helpline."
+[fact.hi]
+question = "फसल बीमा में दिक्कत हो तो किस नंबर पर फ़ोन करें?"
+answer = "14447 पर, जो कृषि रक्षक की टोल-फ्री हेल्पलाइन है।"
+[fact.mr]
+question = "पीक विम्याची अडचण असेल तर कोणत्या नंबरवर फोन करायचा?"
+answer = "14447 वर. ही कृषी रक्षकची टोल-फ्री हेल्पलाईन आहे."
+
+[[fact]]
+id = "pmfby-sharecropper"
+scheme = "PMFBY"
+type = "yes_no"
+split = "dev"
+[fact.evidence]
+pmfby-2026-hi = ["किराएदार और बटाईदार किसानों को भी शामिल किया गया है", "बटाईदार किसान भी"]
+[fact.en]
+question = "I farm on someone else's land as a sharecropper. Can I insure my crop under PMFBY?"
+answer = "Yes. Tenant farmers and sharecroppers are covered if they have the required papers, such as an agreement or a sowing certificate."
+[fact.hi]
+question = "मैं दूसरे की ज़मीन पर बटाई से खेती करता हूँ, क्या मैं फसल बीमा करा सकता हूँ?"
+answer = "हाँ। किराएदार और बटाईदार किसान भी शामिल हैं, बस समझौता या बुवाई प्रमाण-पत्र जैसे ज़रूरी कागज़ होने चाहिए।"
+[fact.mr]
+question = "मी दुसऱ्याच्या जमिनीवर बटाईने शेती करतो, मला पीक विमा काढता येईल का?"
+answer = "होय. भाडेकरू आणि बटाईदार शेतकरीही यात येतात. करार किंवा पेरणी प्रमाणपत्र अशी कागदपत्रे लागतात."
+
+[[fact]]
+id = "pmfby-post-harvest"
+scheme = "PMFBY"
+type = "fact"
+split = "test"
+[fact.evidence]
+pmfby-2026-hi = ["फसलों को कटाई के बाद 14 दिनों तक"]
+pmfby-2025-hi = ["कटाई से 14 दिनों (अधिकतम) तक"]
+[fact.en]
+question = "My cut crop is drying in the field. For how many days after harvest is it still insured?"
+answer = "Up to 14 days, against cyclones and unseasonal rain."
+[fact.hi]
+question = "कटी हुई फसल खेत में सूख रही है, कटाई के कितने दिन बाद तक बीमा लागू रहता है?"
+answer = "कटाई के बाद 14 दिनों तक, चक्रवात और बेमौसम बारिश से होने वाले नुकसान पर।"
+[fact.mr]
+question = "कापलेले पीक शेतात वाळत आहे, कापणीनंतर किती दिवस विमा चालू राहतो?"
+answer = "कापणीनंतर 14 दिवसांपर्यंत, चक्रीवादळ आणि अवकाळी पावसाच्या नुकसानीसाठी."
+
+[[fact]]
+id = "pmfby-prevented-sowing"
+scheme = "PMFBY"
+type = "fact"
+split = "test"
+[fact.evidence]
+pmfby-2026-hi = ["वे बीमित राशि के अधिकतम 25% तक के दावे के हकदार"]
+pmfby-2025-hi = ["बीमित राशि के अधिकतम 25 प्रतिशत तक"]
+[fact.en]
+question = "Bad weather stopped me from sowing at all. How much can I claim from crop insurance?"
+answer = "Up to 25 percent of the sum insured, if you were insured and had already spent on sowing."
+[fact.hi]
+question = "खराब मौसम की वजह से बुआई ही नहीं हो पाई, फसल बीमा से कितना दावा मिल सकता है?"
+answer = "बीमित राशि का अधिकतम 25 प्रतिशत।"
+[fact.mr]
+question = "खराब हवामानामुळे पेरणीच करता आली नाही, पीक विम्यातून किती भरपाई मिळू शकते?"
+answer = "विमा रकमेच्या जास्तीत जास्त 25 टक्के."
+
+[[fact]]
+id = "pmfby-theft"
+scheme = "PMFBY"
+type = "yes_no"
+split = "dev"
+[fact.evidence]
+pmfby-2026-hi = ["युद्ध, परमाणु जोखिम, दंगे, चोरी"]
+[fact.en]
+question = "Someone stole my crop from the field. Will PMFBY pay for it?"
+answer = "No. Theft is not covered."
+[fact.hi]
+question = "खेत से मेरी फसल चोरी हो गई, क्या फसल बीमा योजना में इसका पैसा मिलेगा?"
+answer = "नहीं। चोरी से हुआ नुकसान इस योजना में शामिल नहीं है।"
+[fact.mr]
+question = "शेतातून माझे पीक चोरीला गेले, पीक विमा योजनेत त्याची भरपाई मिळेल का?"
+answer = "नाही. चोरीमुळे झालेले नुकसान या योजनेत येत नाही."
+
+[[fact]]
+id = "pmfby-loan-premium"
+scheme = "PMFBY"
+type = "fact"
+split = "test"
+[fact.evidence]
+pmfby-2026-hi = ["ऋण की रकम से अपने-आप काट लिए जाते हैं"]
+pmfby-2025-hi = ["प्रीमियम एसएओ फसल ऋण से काट लिया जाता है"]
+[fact.en]
+question = "I have a crop loan from the bank. How is my crop insurance premium paid?"
+answer = "The bank deducts it from the loan amount automatically."
+[fact.hi]
+question = "मैंने बैंक से फसल ऋण लिया है, मेरे फसल बीमा का प्रीमियम कैसे भरा जाता है?"
+answer = "बैंक ऋण की रकम से प्रीमियम अपने-आप काट लेता है।"
+[fact.mr]
+question = "मी बँकेतून पीक कर्ज घेतले आहे, माझ्या पीक विम्याचा प्रीमियम कसा भरला जातो?"
+answer = "बँक कर्जाच्या रकमेतून प्रीमियम आपोआप कापून घेते."
+
+[[fact]]
+id = "pmfby-late-claim"
+scheme = "PMFBY"
+type = "fact"
+split = "test"
+[fact.evidence]
+pmfby-2025-hi = ["12 प्रतिशत जुर्माना स्वतः जुड़ जाएगा"]
+[fact.en]
+question = "What happens if the insurance company pays my crop claim late?"
+answer = "A penalty of 12 percent is added automatically, from kharif 2024 on."
+[fact.hi]
+question = "बीमा कंपनी फसल का दावा देने में देरी करे तो क्या होता है?"
+answer = "खरीफ 2024 से देरी पर 12 प्रतिशत जुर्माना अपने-आप जुड़ जाता है।"
+[fact.mr]
+question = "विमा कंपनीने पिकाची भरपाई उशिरा दिली तर काय होते?"
+answer = "खरीप 2024 पासून उशीर झाल्यास 12 टक्के दंड आपोआप जोडला जातो."
+
+[[fact]]
+id = "pmfby-home-enrolment"
+scheme = "PMFBY"
+type = "yes_no"
+split = "dev"
+[fact.evidence]
+pmfby-2026-hi = ["किसानों का घर बैठे पंजीकरण संभव बनाता है", "expanding Doorstep enrolment"]
+[fact.en]
+question = "I have no crop loan. Can someone sign me up for crop insurance at my home?"
+answer = "Yes. Insurance intermediaries enrol non-loanee farmers at their doorstep with the AIDE app."
+[fact.hi]
+question = "मैंने कोई फसल ऋण नहीं लिया, क्या घर बैठे फसल बीमा का पंजीकरण हो सकता है?"
+answer = "हाँ। बीमा मध्यस्थ एआईडीई ऐप से गैर-ऋणी किसानों का पंजीकरण घर पर ही कर सकते हैं।"
+[fact.mr]
+question = "मी पीक कर्ज घेतलेले नाही, घरबसल्या पीक विम्याची नोंदणी होऊ शकते का?"
+answer = "होय. विमा मध्यस्थ एआयडीई ॲपद्वारे कर्ज नसलेल्या शेतकऱ्यांची नोंदणी घरी करतात."
+
+# --- Sanjay Gandhi Niradhar and Shravanbal pensions ---
+
+[[fact]]
+id = "sanjay-gandhi-amount"
+scheme = "Sanjay Gandhi Niradhar and Shravanbal pensions, Maharashtra"
+type = "fact"
+split = "test"
+[fact.evidence]
+special-assistance-criteria-mr = ["लाभार्थ्यांना दरमहा रु.1500/- इतके अर्थसहाय्य"]
+special-assistance-increase-mr = ["रु.1000/- वरुन रु.1500/- इतकी वाढ", "दरमहा रुपये 1500/- करण्यास", "अर्थसहाय्याची रक्‍कम दरमहा रु.1500/-", "65 वर्षाखालील 1000 1000 1500 1500"]
+[fact.en]
+question = "How much does the Sanjay Gandhi Niradhar scheme pay each month?"
+answer = "₹1,500 a month. Disabled beneficiaries get ₹2,500."
+[fact.hi]
+question = "संजय गांधी निराधार योजना में हर महीने कितने रुपये मिलते हैं?"
+answer = "हर महीने 1,500 रुपये। दिव्यांग लाभार्थियों को 2,500 रुपये मिलते हैं।"
+[fact.mr]
+question = "संजय गांधी निराधार योजनेत दर महिन्याला किती रुपये मिळतात?"
+answer = "दरमहा 1,500 रुपये. दिव्यांग लाभार्थ्यांना 2,500 रुपये मिळतात."
+
+[[fact]]
+id = "sanjay-gandhi-disabled-amount"
+scheme = "Sanjay Gandhi Niradhar and Shravanbal pensions, Maharashtra"
+type = "latest"
+split = "dev"
+[fact.evidence]
+special-assistance-criteria-mr = ["रु.1500/- वरुन रु.2500/- इतकी वाढ"]
+[fact.en]
+question = "I am disabled and on the Sanjay Gandhi Niradhar scheme in Maharashtra. What is my monthly amount now?"
+answer = "₹2,500 a month, raised from ₹1,500."
+[fact.hi]
+question = "मैं दिव्यांग हूँ और महाराष्ट्र की संजय गांधी निराधार योजना में हूँ, अब हर महीने कितना मिलेगा?"
+answer = "हर महीने 2,500 रुपये, जो पहले 1,500 रुपये था।"
+[fact.mr]
+question = "मी दिव्यांग आहे आणि संजय गांधी निराधार योजनेचा लाभार्थी आहे, आता महिन्याला किती मिळणार?"
+answer = "दरमहा 2,500 रुपये. आधी 1,500 रुपये मिळत होते."
+
+[[fact]]
+id = "sanjay-gandhi-residence"
+scheme = "Sanjay Gandhi Niradhar and Shravanbal pensions, Maharashtra"
+type = "fact"
+split = "test"
+[fact.evidence]
+special-assistance-criteria-mr = ["किमान 15 वर्षापासून महाराष्ट्र राज्याचा रहिवासी"]
+[fact.en]
+question = "How many years must I have lived in Maharashtra to apply for the Sanjay Gandhi Niradhar scheme?"
+answer = "At least 15 years."
+[fact.hi]
+question = "संजय गांधी निराधार योजना के लिए महाराष्ट्र में कितने साल से रहना ज़रूरी है?"
+answer = "कम से कम 15 साल से।"
+[fact.mr]
+question = "संजय गांधी निराधार योजनेसाठी महाराष्ट्रात किती वर्षांपासून राहत असणे आवश्यक आहे?"
+answer = "किमान 15 वर्षांपासून."
+
+[[fact]]
+id = "sanjay-gandhi-udid"
+scheme = "Sanjay Gandhi Niradhar and Shravanbal pensions, Maharashtra"
+type = "yes_no"
+split = "test"
+[fact.evidence]
+special-assistance-criteria-mr = ["Unique Disability ID Card) कार्ड अनिवार्य", "दिव्यांग असल्यास, यु.डी.आय.डी. कार्ड"]
+[fact.en]
+question = "Is a UDID card compulsory for disabled people in the Maharashtra special assistance scheme?"
+answer = "Yes, the Unique Disability ID card is compulsory."
+[fact.hi]
+question = "महाराष्ट्र की विशेष सहायता योजना में दिव्यांग व्यक्ति के लिए यूडीआईडी कार्ड ज़रूरी है क्या?"
+answer = "हाँ, यूडीआईडी कार्ड अनिवार्य है।"
+[fact.mr]
+question = "विशेष सहाय्य योजनेसाठी दिव्यांग व्यक्तीला यूडीआयडी कार्ड लागतेच का?"
+answer = "होय, यूडीआयडी कार्ड अनिवार्य आहे."
+
+[[fact]]
+id = "sanjay-gandhi-temporary-disability"
+scheme = "Sanjay Gandhi Niradhar and Shravanbal pensions, Maharashtra"
+type = "yes_no"
+split = "dev"
+[fact.evidence]
+special-assistance-criteria-mr = ["तात्पुरत्या स्वरुपात दिव्यांग असलेली"]
+[fact.en]
+question = "My disability is temporary after an accident. Can I get the Sanjay Gandhi Niradhar pension?"
+answer = "No. People with a temporary disability are not eligible."
+[fact.hi]
+question = "दुर्घटना के बाद मेरी दिव्यांगता अस्थायी है, क्या मुझे संजय गांधी निराधार योजना का लाभ मिलेगा?"
+answer = "नहीं। अस्थायी रूप से दिव्यांग व्यक्ति पात्र नहीं है।"
+[fact.mr]
+question = "अपघातामुळे मला तात्पुरते अपंगत्व आले आहे, संजय गांधी निराधार योजनेचा लाभ मिळेल का?"
+answer = "नाही. तात्पुरत्या स्वरूपात दिव्यांग असलेली व्यक्ती पात्र नाही."
+
+[[fact]]
+id = "sanjay-gandhi-other-pension"
+scheme = "Sanjay Gandhi Niradhar and Shravanbal pensions, Maharashtra"
+type = "yes_no"
+split = "test"
+[fact.evidence]
+special-assistance-criteria-mr = ["सहामाही लाभ घेत असलेली"]
+[fact.en]
+question = "I already get a monthly benefit from another government body. Can I also take the Shravanbal pension?"
+answer = "No. Someone who gets a monthly, quarterly or half-yearly benefit from the government or another body is not eligible."
+[fact.hi]
+question = "मुझे पहले से दूसरी सरकारी संस्था से हर महीने लाभ मिलता है, क्या मैं श्रावणबाल पेंशन भी ले सकता हूँ?"
+answer = "नहीं। सरकार या किसी और संस्था से मासिक, त्रैमासिक या छमाही लाभ पाने वाला व्यक्ति पात्र नहीं है।"
+[fact.mr]
+question = "मला आधीच दुसऱ्या सरकारी संस्थेकडून दरमहा लाभ मिळतो, श्रावणबाळ योजनेचा लाभही घेता येईल का?"
+answer = "नाही. शासकीय किंवा इतर संस्थेकडून मासिक, त्रैमासिक किंवा सहामाही लाभ घेणारी व्यक्ती पात्र नाही."
+
+[[fact]]
+id = "sanjay-gandhi-first-payment"
+scheme = "Sanjay Gandhi Niradhar and Shravanbal pensions, Maharashtra"
+type = "fact"
+split = "test"
+[fact.evidence]
+special-assistance-criteria-mr = ["प्रक्रिया पूर्ण झाल्यानंतरच्या पुढील महिन्यापासून"]
+[fact.en]
+question = "My Sanjay Gandhi Niradhar application is approved. From when will the money start?"
+answer = "From the month after the whole online process is complete."
+[fact.hi]
+question = "संजय गांधी निराधार योजना में मेरा आवेदन मंज़ूर हो गया, पैसा कब से मिलना शुरू होगा?"
+answer = "ऑनलाइन प्रक्रिया पूरी होने के अगले महीने से।"
+[fact.mr]
+question = "संजय गांधी निराधार योजनेत माझा अर्ज मंजूर झाला, पैसे कधीपासून मिळतील?"
+answer = "ऑनलाईनची सर्व प्रक्रिया पूर्ण झाल्यानंतरच्या पुढील महिन्यापासून."
+
+[[fact]]
+id = "sanjay-gandhi-son-age"
+scheme = "Sanjay Gandhi Niradhar and Shravanbal pensions, Maharashtra"
+type = "yes_no"
+split = "dev"
+[fact.evidence]
+special-assistance-increase-mr = ["मुलाची 25 वर्ष वयाबाबतची अट रद्द"]
+[fact.en]
+question = "My son has turned 25. Will my Sanjay Gandhi Niradhar pension stop because of his age?"
+answer = "No. The condition about a child reaching 25 was cancelled in 2023. If the child gets a job, the family income is considered."
+[fact.hi]
+question = "मेरा बेटा 25 साल का हो गया, क्या उसकी उम्र की वजह से मेरी संजय गांधी निराधार पेंशन बंद हो जाएगी?"
+answer = "नहीं। बेटे की 25 साल की उम्र वाली शर्त 2023 में रद्द कर दी गई। उसे नौकरी मिलने पर परिवार की आय देखी जाती है।"
+[fact.mr]
+question = "माझा मुलगा 25 वर्षांचा झाला, त्याच्या वयामुळे माझी संजय गांधी निराधार पेन्शन बंद होईल का?"
+answer = "नाही. मुलाच्या 25 वर्षे वयाची अट 2023 मध्ये रद्द झाली. त्याला नोकरी लागल्यास कुटुंबाचे उत्पन्न विचारात घेतले जाते."
+
+# --- National Family Benefit Scheme ---
+
+[[fact]]
+id = "family-benefit-amount"
+scheme = "National Family Benefit Scheme"
+type = "fact"
+split = "test"
+[fact.evidence]
+family-benefit-mr = ["एक रकमी रुपये 20,000/-"]
+[fact.en]
+question = "How much money does a poor family get when the earning member dies?"
+answer = "₹20,000, paid once."
+[fact.hi]
+question = "गरीब परिवार में कमाने वाले की मौत हो जाए तो परिवार को कितना पैसा मिलता है?"
+answer = "एकमुश्त 20,000 रुपये।"
+[fact.mr]
+question = "गरीब कुटुंबातील कमावती व्यक्ती वारली तर कुटुंबाला किती मदत मिळते?"
+answer = "एकरकमी 20,000 रुपये."
+
+[[fact]]
+id = "family-benefit-deadline"
+scheme = "National Family Benefit Scheme"
+type = "yes_no"
+split = "dev"
+[fact.evidence]
+family-benefit-mr = ["1 वर्षाऐवजी 3 वर्षाच्या आत अर्ज"]
+[fact.en]
+question = "My father died two years ago. Can we still apply for the National Family Benefit Scheme in Maharashtra?"
+answer = "Yes. The application can be made within three years of the death. Earlier it was one year."
+[fact.hi]
+question = "पिताजी की मौत को दो साल हो गए, क्या महाराष्ट्र में राष्ट्रीय कुटुंब लाभ योजना के लिए अब भी आवेदन हो सकता है?"
+answer = "हाँ। मृत्यु की तारीख से तीन साल के भीतर आवेदन किया जा सकता है। पहले यह समय एक साल था।"
+[fact.mr]
+question = "वडिलांना जाऊन दोन वर्षे झाली, राष्ट्रीय कुटुंब लाभ योजनेसाठी अजून अर्ज करता येईल का?"
+answer = "होय. मृत्यूच्या दिनांकापासून तीन वर्षांच्या आत अर्ज करता येतो. आधी ही मुदत एक वर्ष होती."
+
+[[fact]]
+id = "family-benefit-age"
+scheme = "National Family Benefit Scheme"
+type = "fact"
+split = "test"
+[fact.evidence]
+family-benefit-mr = ["18 ते 59 वयोगटातील"]
+[fact.en]
+question = "How old can the breadwinner be at death for the family to get the National Family Benefit?"
+answer = "Between 18 and 59 years."
+[fact.hi]
+question = "राष्ट्रीय कुटुंब लाभ योजना के लिए मरने वाले कमाऊ सदस्य की उम्र कितनी होनी चाहिए?"
+answer = "18 से 59 साल के बीच।"
+[fact.mr]
+question = "राष्ट्रीय कुटुंब लाभ योजनेसाठी मृत कमावत्या व्यक्तीचे वय किती असावे लागते?"
+answer = "18 ते 59 वर्षांच्या दरम्यान."
+
+[[fact]]
+id = "family-benefit-woman"
+scheme = "National Family Benefit Scheme"
+type = "yes_no"
+split = "test"
+[fact.evidence]
+family-benefit-mr = ["वयोगटातील (60 वर्षापेक्षा कमी) कर्ता"]
+[fact.en]
+question = "My mother was the one who earned for our family and she has died. Does the National Family Benefit Scheme cover that?"
+answer = "Yes. The breadwinner can be a woman or a man, if the family is on the below poverty line list and she was 18 to 59."
+[fact.hi]
+question = "घर माँ की कमाई से चलता था और उनकी मौत हो गई, क्या राष्ट्रीय कुटुंब लाभ योजना में मदद मिलेगी?"
+answer = "हाँ। कमाने वाला सदस्य स्त्री या पुरुष कोई भी हो सकता है, बशर्ते परिवार गरीबी रेखा की सूची में हो और उम्र 18 से 59 रही हो।"
+[fact.mr]
+question = "घर आईच्या कमाईवर चालायचे आणि ती वारली, राष्ट्रीय कुटुंब लाभ योजनेत मदत मिळेल का?"
+answer = "होय. कर्ती व्यक्ती स्त्री किंवा पुरुष असू शकते. कुटुंब दारिद्र्यरेषेखालील यादीत असावे आणि वय 18 ते 59 असावे."
+
+# --- National Social Assistance Programme ---
+
+[[fact]]
+id = "nsap-disability-percent"
+scheme = "National Social Assistance Programme"
+type = "latest"
+split = "test"
+[fact.evidence]
+pib-2323264 = ["will be 40% against 80% at present", "linked it to the ‘Benchmark Disability’ of 40%"]
+pib-2323336 = ["80 प्रतिशत के मुकाबले 40 प्रतिशत होगा", "इसे 40 प्रतिशत के 'मानक दिव्यांगता' स्तर से जोड़ा"]
+pib-2323366 = ["80 टक्क्यांवरून 40 टक्के"]
+[fact.en]
+question = "What percentage of disability is now needed for the central government disability pension?"
+answer = "40 percent. It used to be 80 percent."
+[fact.hi]
+question = "केंद्र सरकार की दिव्यांग पेंशन के लिए अब कितने प्रतिशत दिव्यांगता चाहिए?"
+answer = "40 प्रतिशत। पहले 80 प्रतिशत चाहिए थी।"
+[fact.mr]
+question = "केंद्र सरकारच्या दिव्यांग पेन्शनसाठी आता किती टक्के अपंगत्व लागते?"
+answer = "40 टक्के. आधी 80 टक्के लागत होते."
+
+[[fact]]
+id = "nsap-disability-amount"
+scheme = "National Social Assistance Programme"
+type = "fact"
+split = "dev"
+[fact.evidence]
+pib-2323264 = ["Rs.375/- for the age group of 0-79 yrs"]
+pib-2323336 = ["0-79 वर्ष आयु वर्ग के लिए 375 रुपये"]
+pib-2323366 = ["लाभार्थ्यांना आता दरमहा 375 रुपये"]
+[fact.en]
+question = "How much is the new central disability pension for a 35 year old?"
+answer = "₹375 a month, the rate for ages 0 to 79."
+[fact.hi]
+question = "35 साल के दिव्यांग व्यक्ति को केंद्र की नई दिव्यांगजन पेंशन कितनी मिलेगी?"
+answer = "महीने के 375 रुपये, जो 0 से 79 साल की उम्र की दर है।"
+[fact.mr]
+question = "35 वर्षांच्या दिव्यांग व्यक्तीला केंद्राची नवीन दिव्यांगजन पेन्शन किती मिळेल?"
+answer = "दरमहा 375 रुपये. हा 0 ते 79 वर्षे वयोगटाचा दर आहे."
+
+[[fact]]
+id = "nsap-child"
+scheme = "National Social Assistance Programme"
+type = "yes_no"
+split = "test"
+[fact.evidence]
+pib-2323264 = ["Minimum age criterion for the disability pension will now be since birth"]
+pib-2323336 = ["न्यूनतम आयु मानदंड अब जन्म से होगा"]
+pib-2323366 = ["किमान वयाचे पात्रतेचे बंधन जन्मापासून लागू"]
+[fact.en]
+question = "My daughter is five and has a disability. Can a child that young get the central disability pension?"
+answer = "Yes, there is no longer a minimum age. It applies from birth, if the disability is at least 40 percent."
+[fact.hi]
+question = "मेरी बेटी पाँच साल की है और दिव्यांग है, क्या इतने छोटे बच्चे को केंद्र की दिव्यांगजन पेंशन मिल सकती है?"
+answer = "हाँ। अब न्यूनतम उम्र की शर्त जन्म से लागू है, बशर्ते दिव्यांगता कम से कम 40 प्रतिशत हो।"
+[fact.mr]
+question = "माझी मुलगी पाच वर्षांची आहे आणि दिव्यांग आहे, इतक्या लहान मुलीला केंद्राची दिव्यांगजन पेन्शन मिळू शकते का?"
+answer = "होय. आता किमान वयाची अट जन्मापासून लागू आहे. अपंगत्व किमान 40 टक्के असावे."
+
+[[fact]]
+id = "nsap-widow-pension"
+scheme = "National Social Assistance Programme"
+type = "yes_no"
+split = "test"
+[fact.evidence]
+pib-2323264 = ["widows and family benefit scheme will continue in its existing form", "widows and family benefit scheme in its existing form"]
+pib-2323336 = ["पारिवारिक लाभ योजना अपने मौजूदा स्वरूप में", "परिवार लाभ योजना को उनके मौजूदा स्वरूप में"]
+pib-2323366 = ["तसेच कुटुंब लाभ योजना सध्याच्या स्वरूपात", "आणि कुटुंब लाभ योजना सध्याच्या स्वरूपात"]
+[fact.en]
+question = "Did the October 2026 Cabinet decision raise the central widow pension?"
+answer = "No. The widow pension continues in its existing form. Only its name changed."
+[fact.hi]
+question = "अक्टूबर 2026 के कैबिनेट फ़ैसले में क्या केंद्र की विधवा पेंशन बढ़ाई गई?"
+answer = "नहीं। विधवा पेंशन मौजूदा स्वरूप में जारी रहेगी, सिर्फ़ उसका नाम बदला है।"
+[fact.mr]
+question = "ऑक्टोबर 2026 च्या मंत्रिमंडळ निर्णयात केंद्राची विधवा पेन्शन वाढवली का?"
+answer = "नाही. विधवा पेन्शन सध्याच्या स्वरूपात सुरू राहील, फक्त नाव बदलले आहे."
+
+[[fact]]
+id = "nsap-new-name"
+scheme = "National Social Assistance Programme"
+type = "latest"
+split = "dev"
+[fact.evidence]
+pib-2323264 = ["Pradhan Mantri Vridhavastha Pension Yojana"]
+pib-2323336 = ["प्रधानमंत्री वृद्धावस्था पेंशन योजना"]
+pib-2323366 = ["प्रधानमंत्री वृद्धावस्था पेंशन योजना"]
+[fact.en]
+question = "What is the Indira Gandhi National Old Age Pension Scheme called now?"
+answer = "Pradhan Mantri Vridhavastha Pension Yojana."
+[fact.hi]
+question = "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना का नया नाम क्या है?"
+answer = "प्रधानमंत्री वृद्धावस्था पेंशन योजना।"
+[fact.mr]
+question = "इंदिरा गांधी राष्ट्रीय वृद्धापकाळ निवृत्तीवेतन योजनेचे नवीन नाव काय आहे?"
+answer = "प्रधानमंत्री वृद्धावस्था पेंशन योजना."
+
+# --- Group farm pond, Maharashtra ---
+
+[[fact]]
+id = "farm-pond-group-size"
+scheme = "Group farm pond, Maharashtra"
+type = "fact"
+split = "test"
+[fact.evidence]
+farm-pond-mr = ["समुहात दोन किंवा अधिक शेतकरी असावेत"]
+[fact.en]
+question = "How many farmers have to come together for a group farm pond in Maharashtra?"
+answer = "Two or more, not from the same joint family, each with separate 7/12 records."
+[fact.hi]
+question = "महाराष्ट्र में सामूहिक शेततळे के लिए कम से कम कितने किसानों का समूह चाहिए?"
+answer = "दो या उससे ज़्यादा किसान, जो एक ही संयुक्त परिवार के न हों और जिनके 7/12 अलग-अलग हों।"
+[fact.mr]
+question = "सामूहिक शेततळ्यासाठी गटात किमान किती शेतकरी लागतात?"
+answer = "दोन किंवा अधिक. ते संयुक्त कुटुंबातील नसावेत आणि त्यांचे 7/12 स्वतंत्र असावेत."
+
+[[fact]]
+id = "farm-pond-brothers"
+scheme = "Group farm pond, Maharashtra"
+type = "yes_no"
+split = "dev"
+[fact.evidence]
+farm-pond-mr = ["शेतकरी संयुक्‍त कुंटुबातील नसावेत", "समूहातील शेतकरी एकाच कुटुंबातील नसल्याची", "लाभार्थी स्वतंत्र कुटुंबातील आहेत याची खात्री"]
+[fact.en]
+question = "My brother and I live in one joint family. Can just the two of us apply for a group farm pond?"
+answer = "No. The farmers in the group must not belong to the same joint family."
+[fact.hi]
+question = "मैं और मेरा भाई एक ही संयुक्त परिवार में रहते हैं, क्या सिर्फ़ हम दोनों सामूहिक शेततळे के लिए आवेदन कर सकते हैं?"
+answer = "नहीं। समूह के किसान एक ही संयुक्त परिवार के नहीं होने चाहिए।"
+[fact.mr]
+question = "मी आणि माझा भाऊ एकत्र कुटुंबात राहतो, आम्ही दोघेच सामूहिक शेततळ्यासाठी अर्ज करू शकतो का?"
+answer = "नाही. गटातील शेतकरी एकाच संयुक्त कुटुंबातील नसावेत."
+
+[[fact]]
+id = "farm-pond-subsidy"
+scheme = "Group farm pond, Maharashtra"
+type = "fact"
+split = "test"
+[fact.evidence]
+farm-pond-mr = ["सामुहिक शेततळे करिता येणाऱ्या खर्चाच्या 75%", "सर्वात कमी रक्कमेच्या 75%", "Permisible subsidy limit (Rs.) 75%"]
+[fact.en]
+question = "What part of the cost of a group farm pond does the subsidy cover?"
+answer = "75 percent of the cost, up to the limit for the size of the pond."
+[fact.hi]
+question = "सामूहिक शेततळे के खर्च पर कितने प्रतिशत अनुदान मिलता है?"
+answer = "खर्च का 75 प्रतिशत, तालाब के आकार के हिसाब से तय सीमा तक।"
+[fact.mr]
+question = "सामूहिक शेततळ्याच्या खर्चावर किती टक्के अनुदान मिळते?"
+answer = "खर्चाच्या 75 टक्के, शेततळ्याच्या आकारानुसार ठरलेल्या मर्यादेपर्यंत."
+
+[[fact]]
+id = "farm-pond-largest"
+scheme = "Group farm pond, Maharashtra"
+type = "fact"
+split = "test"
+[fact.evidence]
+farm-pond-mr = ["369000 276750", "120000 206250 276750"]
+[fact.en]
+question = "What is the maximum subsidy for the biggest size of group farm pond?"
+answer = "₹2,76,750, for a pond of about 5,000 cubic metres."
+[fact.hi]
+question = "सबसे बड़े सामूहिक शेततळे के लिए अधिकतम कितना अनुदान मिलता है?"
+answer = "2,76,750 रुपये, करीब 5,000 घन मीटर के तालाब के लिए।"
+[fact.mr]
+question = "सर्वात मोठ्या सामूहिक शेततळ्यासाठी जास्तीत जास्त किती रुपये अनुदान मिळते?"
+answer = "2,76,750 रुपये, सुमारे 5,000 घनमीटर क्षमतेच्या शेततळ्यासाठी."
+
+[[fact]]
+id = "farm-pond-deadline"
+scheme = "Group farm pond, Maharashtra"
+type = "fact"
+split = "dev"
+[fact.evidence]
+farm-pond-mr = ["चार महिन्यात पूर्ण करणे बंधनकारक राहील", "चार महिन्यात पूर्ण करणे बंधनकारक असल्याची"]
+[fact.en]
+question = "After approval, how long do we have to finish the group farm pond?"
+answer = "Four months. If the work is not finished in time, the approval is cancelled."
+[fact.hi]
+question = "मंज़ूरी मिलने के बाद सामूहिक शेततळे का काम कितने समय में पूरा करना होता है?"
+answer = "चार महीने में। समय पर पूरा न होने पर मंज़ूरी रद्द हो जाती है।"
+[fact.mr]
+question = "पूर्वसंमती मिळाल्यावर सामूहिक शेततळ्याचे काम किती दिवसांत पूर्ण करावे लागते?"
+answer = "चार महिन्यांत. वेळेत पूर्ण न झाल्यास पूर्वसंमती रद्द होते."
+
+[[fact]]
+id = "farm-pond-advance"
+scheme = "Group farm pond, Maharashtra"
+type = "yes_no"
+split = "test"
+[fact.evidence]
+farm-pond-mr = ["कामासाठी कोणतीही आगाऊ रक्कम", "साठी कोणतीही आगाऊ रक्‍कम"]
+[fact.en]
+question = "Will the government give us an advance to start digging the group farm pond?"
+answer = "No. No advance is paid. The subsidy comes after the work is done and checked."
+[fact.hi]
+question = "क्या सामूहिक शेततळे की खुदाई शुरू करने के लिए सरकार पहले से कुछ रकम देती है?"
+answer = "नहीं। कोई अग्रिम रकम नहीं मिलती। काम पूरा होने और जाँच के बाद अनुदान मिलता है।"
+[fact.mr]
+question = "सामूहिक शेततळे खोदायला सुरुवात करण्यासाठी आगाऊ पैसे मिळतात का?"
+answer = "नाही. आगाऊ रक्कम मिळत नाही. काम पूर्ण होऊन तपासणी झाल्यावर अनुदान मिळते."
+
+[[fact]]
+id = "farm-pond-old-subsidy"
+scheme = "Group farm pond, Maharashtra"
+type = "yes_no"
+split = "test"
+[fact.evidence]
+farm-pond-mr = ["अर्जदार शोतकरी समूहातील शेतक-यांनी यापूर्वी", "यापूर्वी गटातील कोणत्याही सदस्याने"]
+[fact.en]
+question = "One of us already took a government subsidy for a farm pond some years ago. Can our group still apply?"
+answer = "No. No farmer in the group may have taken a government subsidy for a farm pond or its lining before."
+[fact.hi]
+question = "हमारे समूह के एक किसान ने पहले शेततळे का सरकारी अनुदान लिया था, क्या समूह फिर भी आवेदन कर सकता है?"
+answer = "नहीं। समूह के किसी भी किसान ने पहले शेततळे या उसके अस्तर के लिए सरकारी अनुदान नहीं लिया होना चाहिए।"
+[fact.mr]
+question = "आमच्या गटातील एकाने पूर्वी शेततळ्याचे अनुदान घेतले आहे, तरी गटाला अर्ज करता येईल का?"
+answer = "नाही. गटातील कोणत्याही शेतकऱ्याने यापूर्वी शेततळे किंवा अस्तरीकरणासाठी शासकीय अनुदान घेतलेले नसावे."
+
+[[fact]]
+id = "farm-pond-flood-damage"
+scheme = "Group farm pond, Maharashtra"
+type = "yes_no"
+split = "dev"
+[fact.evidence]
+farm-pond-mr = ["हानी पोहोचल्यास नुकसान भरपाई अनुज्ञेय राहणार"]
+[fact.en]
+question = "If a flood damages our group farm pond, will the scheme pay compensation?"
+answer = "No. Damage from a natural calamity is not compensated."
+[fact.hi]
+question = "बाढ़ से हमारा सामूहिक शेततळे टूट जाए तो क्या योजना से मुआवज़ा मिलेगा?"
+answer = "नहीं। प्राकृतिक आपदा से हुए नुकसान की भरपाई नहीं मिलती।"
+[fact.mr]
+question = "पुरामुळे आमचे सामूहिक शेततळे खराब झाले तर योजनेतून भरपाई मिळेल का?"
+answer = "नाही. नैसर्गिक आपत्तीमुळे झालेल्या नुकसानीची भरपाई मिळत नाही."
+
+[[fact]]
+id = "farm-pond-film"
+scheme = "Group farm pond, Maharashtra"
+type = "fact"
+split = "test"
+[fact.evidence]
+farm-pond-mr = ["अस्तरीकरणासाठी अधिकृत 500 मायक्रॉनची", "500 मायक्रॉन Vetoes", "फिल्म BIS Standard 500 मायक्रॉन", "500 मायक्रॉन फिल्मसाठी"]
+[fact.en]
+question = "How thick must the plastic film lining of a group farm pond be?"
+answer = "500 microns, reinforced HDPE geomembrane of the BIS standard IS 15351:2015 Type II."
+[fact.hi]
+question = "सामूहिक शेततळे में बिछाने वाली प्लास्टिक फिल्म कितने माइक्रोन की होनी चाहिए?"
+answer = "500 माइक्रोन की, बीआईएस मानक वाली।"
+[fact.mr]
+question = "सामूहिक शेततळ्यासाठी किती मायक्रॉनची प्लास्टिक फिल्म वापरावी लागते?"
+answer = "500 मायक्रॉनची, बीआयएस मानकाची."
+
+# --- Micro irrigation, Maharashtra ---
+
+[[fact]]
+id = "micro-irrigation-small-farmer"
+scheme = "Micro irrigation, Maharashtra"
+type = "fact"
+split = "test"
+[fact.evidence]
+micro-irrigation-mr = ["अल्प व अत्यल्प भूधारक शेतकरी (2.00 हे. पर्यंत )"]
+[fact.en]
+question = "I have one hectare in Maharashtra. What drip irrigation subsidy can I get from the Krishi Sanjivani project?"
+answer = "80 percent, the rate for farmers with up to 2 hectares. SC and ST farmers get 90 percent."
+[fact.hi]
+question = "महाराष्ट्र में मेरे पास एक हेक्टेयर ज़मीन है, कृषि संजीवनी प्रकल्प में ड्रिप सिंचाई पर कितना अनुदान मिलेगा?"
+answer = "80 प्रतिशत, जो 2 हेक्टेयर तक के किसानों की दर है। अनुसूचित जाति और जनजाति के किसानों को 90 प्रतिशत मिलता है।"
+[fact.mr]
+question = "माझी एक हेक्टर शेती आहे, कृषी संजीवनी प्रकल्पात ठिबक सिंचनासाठी किती अनुदान मिळेल?"
+answer = "80 टक्के. हा 2 हेक्टरपर्यंतच्या शेतकऱ्यांचा दर आहे. अनुसूचित जाती-जमातीच्या शेतकऱ्यांना 90 टक्के मिळते."
+
+[[fact]]
+id = "micro-irrigation-sc-st"
+scheme = "Micro irrigation, Maharashtra"
+type = "fact"
+split = "dev"
+[fact.evidence]
+micro-irrigation-mr = ["अनुसूचित जाती व जमाती प्रवर्गातील शेतकरी. 90%"]
+[fact.en]
+question = "How much subsidy do SC and ST farmers in Maharashtra get for drip or sprinkler sets?"
+answer = "90 percent."
+[fact.hi]
+question = "महाराष्ट्र में एससी-एसटी किसानों को ड्रिप या स्प्रिंकलर सेट पर कितना अनुदान मिलता है?"
+answer = "90 प्रतिशत।"
+[fact.mr]
+question = "अनुसूचित जाती-जमातीच्या शेतकऱ्यांना ठिबक किंवा तुषार संचावर किती टक्के अनुदान आहे?"
+answer = "90 टक्के."
+
+[[fact]]
+id = "micro-irrigation-early-install"
+scheme = "Micro irrigation, Maharashtra"
+type = "yes_no"
+split = "test"
+[fact.evidence]
+micro-irrigation-mr = ["प्रस्ताव अनुदानासाठी ग्राह्य धरण्यात येणार नाहीत"]
+[fact.en]
+question = "I put in my drip set before getting approval. Can I still claim the Maharashtra micro irrigation subsidy?"
+answer = "No. A set installed before prior approval does not qualify for the subsidy."
+[fact.hi]
+question = "मैंने मंज़ूरी से पहले ही ड्रिप सेट लगवा लिया, क्या महाराष्ट्र का सूक्ष्म सिंचन अनुदान मिलेगा?"
+answer = "नहीं। पूर्व मंज़ूरी से पहले लगाए गए सेट पर अनुदान नहीं मिलता।"
+[fact.mr]
+question = "पूर्वसंमतीच्या आधीच मी ठिबक संच बसवला, आता अनुदान मिळेल का?"
+answer = "नाही. पूर्वसंमतीपूर्वी बसवलेल्या संचाचा प्रस्ताव अनुदानासाठी ग्राह्य धरला जात नाही."
+
+[[fact]]
+id = "micro-irrigation-deadline"
+scheme = "Micro irrigation, Maharashtra"
+type = "fact"
+split = "test"
+[fact.evidence]
+micro-irrigation-mr = ["30 दिवसाच्या कालावधीत", "लाभार्थी शोतकारी 30 दिवस"]
+[fact.en]
+question = "Once my drip irrigation is approved in Maharashtra, within how many days must I buy and install it?"
+answer = "Within 30 days of the prior approval."
+[fact.hi]
+question = "महाराष्ट्र में ड्रिप सिंचाई की मंज़ूरी के बाद कितने दिन में सेट खरीदकर लगवाना होता है?"
+answer = "पूर्व मंज़ूरी मिलने के 30 दिन के भीतर।"
+[fact.mr]
+question = "ठिबक सिंचनाची पूर्वसंमती मिळाल्यावर किती दिवसांत संच घेऊन बसवावा लागतो?"
+answer = "पूर्वसंमती मिळाल्यापासून 30 दिवसांत."
+
+[[fact]]
+id = "micro-irrigation-pump"
+scheme = "Micro irrigation, Maharashtra"
+type = "yes_no"
+split = "dev"
+[fact.evidence]
+micro-irrigation-mr = ["विद्युतीकरणाचे काम इ.बाबी करिता येणारा खर्च लाभार्थ्याने स्वतः करावा"]
+[fact.en]
+question = "Does the Maharashtra micro irrigation subsidy also pay for an electric pump?"
+answer = "No. The farmer pays for the pump, the power supply and the trenches."
+[fact.hi]
+question = "क्या महाराष्ट्र के सूक्ष्म सिंचन अनुदान में बिजली के पंप का पैसा भी मिलता है?"
+answer = "नहीं। पंप, बिजली कनेक्शन और नाली खुदाई का खर्च किसान को खुद करना होता है।"
+[fact.mr]
+question = "सूक्ष्म सिंचन योजनेत विद्युत पंपासाठीही अनुदान मिळते का?"
+answer = "नाही. पंप, वीजपुरवठा आणि चारी खोदण्याचा खर्च शेतकऱ्याने स्वतः करायचा आहे."
+
+[[fact]]
+id = "micro-irrigation-joint-land"
+scheme = "Micro irrigation, Maharashtra"
+type = "fact"
+split = "test"
+[fact.evidence]
+micro-irrigation-mr = ["4. सामाईक क्षेत्र असलेल्या लाभार्थी", "॥. सामाईक क्षेत्र असलेल्या लाभार्थी", "खातेदारांचे घ्यावयाचे संमती पत्र"]
+[fact.en]
+question = "My land is jointly owned. What extra paper do I need for the Maharashtra drip irrigation subsidy?"
+answer = "A consent letter from the other landholders, which can be on plain paper."
+[fact.hi]
+question = "मेरी ज़मीन साझे की है, महाराष्ट्र के ड्रिप सिंचाई अनुदान के लिए कौन सा अलग कागज़ चाहिए?"
+answer = "बाकी खातेदारों का सहमति पत्र, जो सादे कागज़ पर हो सकता है।"
+[fact.mr]
+question = "माझी जमीन सामाईक आहे, ठिबक सिंचन अनुदानासाठी कोणते जास्तीचे कागदपत्र लागते?"
+answer = "इतर खातेदारांचे सहमती पत्र. ते साध्या कागदावर चालते."
+
+[[fact]]
+id = "micro-irrigation-repeat"
+scheme = "Micro irrigation, Maharashtra"
+type = "fact"
+split = "test"
+[fact.evidence]
+micro-irrigation-mr = ["त्याच क्षेत्रावर 7 वर्षाच्या कालावधीनंतर", "सात वर्षांच्या कालावधीत अनुदानाचा दुबार लाभ", "7 वर्षामध्ये मी शासनाच्या कोणत्याही योजनेतुन"]
+[fact.en]
+question = "I took a drip subsidy for this field earlier. After how many years can I get it again in Maharashtra?"
+answer = "After seven years, for the same area."
+[fact.hi]
+question = "इस खेत पर पहले ड्रिप का अनुदान ले चुका हूँ, महाराष्ट्र में दोबारा कितने साल बाद मिल सकता है?"
+answer = "उसी ज़मीन पर सात साल बाद।"
+[fact.mr]
+question = "या शेतासाठी आधी ठिबकचे अनुदान घेतले आहे, पुन्हा किती वर्षांनी मिळू शकते?"
+answer = "त्याच क्षेत्रासाठी सात वर्षांनंतर."
+
+# --- The documents do not say ---
+
+[[fact]]
+id = "no-answer-25th-instalment"
+scheme = "PM-KISAN"
+type = "no_answer"
+split = "test"
+[fact.en]
+question = "On what date will the 25th instalment of PM-KISAN come?"
+[fact.hi]
+question = "पीएम किसान की 25वीं किस्त किस तारीख को आएगी?"
+[fact.mr]
+question = "पीएम किसानचा 25 वा हप्ता कोणत्या तारखेला येणार?"
+
+[[fact]]
+id = "no-answer-niradhar-income-limit"
+scheme = "Sanjay Gandhi Niradhar and Shravanbal pensions, Maharashtra"
+type = "no_answer"
+split = "dev"
+[fact.en]
+question = "What is the yearly family income limit for the Sanjay Gandhi Niradhar scheme?"
+[fact.hi]
+question = "संजय गांधी निराधार योजना के लिए परिवार की सालाना आय की सीमा कितनी है?"
+[fact.mr]
+question = "संजय गांधी निराधार योजनेसाठी कुटुंबाच्या वार्षिक उत्पन्नाची मर्यादा किती आहे?"
+
+[[fact]]
+id = "no-answer-crop-loss-report"
+scheme = "PMFBY"
+type = "no_answer"
+split = "test"
+[fact.en]
+question = "Within how many hours must I report crop damage to the insurance company?"
+[fact.hi]
+question = "फसल खराब होने पर कितने घंटे के अंदर बीमा कंपनी को बताना होता है?"
+[fact.mr]
+question = "पिकाचे नुकसान झाल्यावर किती तासांत विमा कंपनीला कळवावे लागते?"
+
+[[fact]]
+id = "no-answer-urban-housing"
+scheme = "PMAY-G"
+type = "no_answer"
+split = "test"
+[fact.en]
+question = "How much interest subsidy does PM Awas Urban give on a flat in the city?"
+[fact.hi]
+question = "शहर में फ्लैट लेने पर पीएम आवास शहरी में ब्याज पर कितनी सब्सिडी मिलती है?"
+[fact.mr]
+question = "शहरात फ्लॅट घेताना पीएम आवास शहरीमध्ये व्याजावर किती सबसिडी मिळते?"
+
+[[fact]]
+id = "no-answer-kcc-interest"
+scheme = "PM-KISAN"
+type = "no_answer"
+split = "dev"
+[fact.en]
+question = "What interest rate do farmers pay on a Kisan Credit Card loan?"
+[fact.hi]
+question = "किसान क्रेडिट कार्ड के ऋण पर कितना ब्याज लगता है?"
+[fact.mr]
+question = "किसान क्रेडिट कार्डच्या कर्जावर किती व्याज लागते?"
+
+[[fact]]
+id = "no-answer-own-status"
+scheme = "PM-KISAN"
+type = "no_answer"
+split = "test"
+[fact.en]
+question = "Has my name been approved for PM-KISAN yet?"
+[fact.hi]
+question = "क्या पीएम किसान में मेरा नाम मंज़ूर हो गया है?"
+[fact.mr]
+question = "पीएम किसानमध्ये माझे नाव मंजूर झाले आहे का?"
+
+[[fact]]
+id = "no-answer-new-well"
+scheme = "Group farm pond, Maharashtra"
+type = "no_answer"
+split = "test"
+[fact.en]
+question = "How much subsidy does Maharashtra give for digging a new well?"
+[fact.hi]
+question = "महाराष्ट्र में नया कुआँ खोदने पर कितना अनुदान मिलता है?"
+[fact.mr]
+question = "महाराष्ट्रात नवीन विहीर खोदण्यासाठी किती अनुदान मिळते?"
+
+[[fact]]
+id = "no-answer-loan-waiver"
+type = "no_answer"
+split = "dev"
+[fact.en]
+question = "Will my farm loan be waived this year?"
+[fact.hi]
+question = "क्या इस साल मेरा किसान कर्ज़ माफ़ होगा?"
+[fact.mr]
+question = "या वर्षी माझे शेतकरी कर्ज माफ होईल का?"
+
+[[fact]]
+id = "no-answer-ladki-bahin"
+type = "no_answer"
+split = "test"
+[fact.en]
+question = "How much does the Ladki Bahin scheme pay women every month?"
+[fact.hi]
+question = "लाडकी बहिन योजना में महिलाओं को हर महीने कितना मिलता है?"
+[fact.mr]
+question = "लाडकी बहीण योजनेत महिलांना दरमहा किती पैसे मिळतात?"
+
+[[fact]]
+id = "no-answer-ayushman"
+type = "no_answer"
+split = "test"
+[fact.en]
+question = "How much hospital treatment is free with an Ayushman Bharat card?"
+[fact.hi]
+question = "आयुष्मान कार्ड पर कितने रुपये तक का इलाज मुफ़्त होता है?"
+[fact.mr]
+question = "आयुष्मान कार्डवर किती रुपयांपर्यंत मोफत उपचार मिळतात?"
+
+[[fact]]
+id = "no-answer-ration-card"
+type = "no_answer"
+split = "dev"
+[fact.en]
+question = "How do I add my newborn baby to our ration card?"
+[fact.hi]
+question = "राशन कार्ड में नवजात बच्चे का नाम कैसे जुड़वाएँ?"
+[fact.mr]
+question = "रेशन कार्डमध्ये नवजात बाळाचे नाव कसे जोडायचे?"
+
+[[fact]]
+id = "no-answer-tractor"
+type = "no_answer"
+split = "test"
+[fact.en]
+question = "Is there a government subsidy for buying a tractor?"
+[fact.hi]
+question = "ट्रैक्टर खरीदने पर सरकार से सब्सिडी मिलती है क्या?"
+[fact.mr]
+question = "ट्रॅक्टर घेण्यासाठी सरकारी अनुदान मिळते का?"
+
+[[fact]]
+id = "no-answer-gas-connection"
+type = "no_answer"
+split = "test"
+[fact.en]
+question = "How can I get a free gas connection under Ujjwala?"
+[fact.hi]
+question = "उज्ज्वला योजना में मुफ़्त गैस कनेक्शन कैसे मिलेगा?"
+[fact.mr]
+question = "उज्ज्वला योजनेतून मोफत गॅस कनेक्शन कसे मिळेल?"
+
+[[fact]]
+id = "no-answer-passport"
+type = "no_answer"
+split = "dev"
+[fact.en]
+question = "What is the fee for a new passport?"
+[fact.hi]
+question = "नया पासपोर्ट बनवाने की फ़ीस कितनी है?"
+[fact.mr]
+question = "नवीन पासपोर्टसाठी किती फी लागते?"
+
+[[fact]]
+id = "no-answer-onion-price"
+type = "no_answer"
+split = "test"
+[fact.en]
+question = "What is the onion price in the Nashik market today?"
+[fact.hi]
+question = "आज नासिक मंडी में प्याज का भाव क्या है?"
+[fact.mr]
+question = "आज नाशिक बाजारात कांद्याचा भाव काय आहे?"
