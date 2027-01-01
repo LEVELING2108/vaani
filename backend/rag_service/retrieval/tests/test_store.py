@@ -57,6 +57,10 @@ def fill(store: ChunkStore, chunks: list[Chunk]) -> None:
     store.replace_all(chunks, [FakeEmbedder().embed(c.text) for c in chunks])
 
 
+def test_all_chunks_returns_what_is_stored(store: ChunkStore) -> None:
+    assert sorted(store.all_chunks(), key=lambda c: c.id) == sorted(CHUNKS, key=lambda c: c.id)
+
+
 def test_dense_search_finds_the_same_meaning_in_another_language(store: ChunkStore) -> None:
     results = store.search("पेंशन", mode="dense", limit=2)
 
