@@ -45,29 +45,34 @@ async def main() -> None:
     evidence = find_answers(list(facts.values()), chunks)
     model = judge_model(settings, REPLIES, longest_wait=DAY)
 
-    groups: dict[str, list[bool]] = defaultdict(list)
+    verdicts: dict[str, list[bool]] = defaultdict(list)
+    backing: dict[str, list[bool]] = defaultdict(list)
     for case in load_cases():
         wording = facts[case.fact].wording(case.language)
         passages = [
             numbered_passage(1, chunk) for chunk in chunks if chunk.id in evidence[case.fact]
         ][:1]
-        group = groups[f"{case.kind}, fresh" if case.fresh else case.kind]
+        group = f"{case.kind}, fresh" if case.fresh else case.kind
         try:
             result = await judge(model, wording.question, wording.answer, case.answer, passages)
         except ValidationError:
-            group.append(False)
+            verdicts[group].append(False)
+            backing[group].append(False)
             print(f"DIFF {case.fact} ({case.language}): the reply could not be read", flush=True)
             continue
+        verdicts[group].append(result.verdict == case.verdict)
+        if case.supported is not None:
+            backing[group].append(result.supported == case.supported)
         same = result.verdict == case.verdict and case.supported in (None, result.supported)
-        group.append(same)
         print(
             f"{'ok  ' if same else 'DIFF'} {case.fact} ({case.language}): "
             f"{result.verdict}, unbacked {result.unbacked}. {result.reason}",
             flush=True,
         )
-    print("\n| Cases | The judge agrees |\n| --- | --- |")
-    for name, results in groups.items():
-        print(f"| {name} | {sum(results)} of {len(results)} |")
+    print("\n| Cases | Verdict is right | Right about unbacked claims |\n| --- | --- | --- |")
+    for name, right in verdicts.items():
+        noticed = backing[name]
+        print(f"| {name} | {sum(right)} of {len(right)} | {sum(noticed)} of {len(noticed)} |")
 
 
 if __name__ == "__main__":
