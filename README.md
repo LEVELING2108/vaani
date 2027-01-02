@@ -65,7 +65,7 @@ The text inside Hindi and Marathi PDFs is often wrong even when the page looks r
 
 ## Search
 
-List the documents to index in `ingestion/documents.toml`. PDFs need a publication date there, press releases bring their own. Then:
+List the documents to index in `ingestion/documents.toml`. PDFs need a publication date there, press releases bring their own. `skip_pages` leaves out part of a PDF, such as drawn tables that OCR cannot read. Then:
 
 ```
 make up
@@ -114,17 +114,19 @@ Results on the 144 answerable test questions, with 95% intervals:
 
 | Search | Right passage first | Right passage in the top 5 | MRR@10 | nDCG@10 |
 | --- | --- | --- | --- | --- |
-| Keyword (BM25) | 0.30 [0.21, 0.40] | 0.47 [0.38, 0.56] | 0.38 | 0.29 |
-| Vector (BGE-M3), used now | 0.63 [0.52, 0.74] | 0.83 [0.74, 0.92] | 0.71 | 0.64 |
-| Hybrid of both | 0.49 [0.41, 0.58] | 0.73 [0.63, 0.82] | 0.59 | 0.51 |
+| Keyword (BM25) | 0.30 [0.21, 0.40] | 0.47 [0.38, 0.56] | 0.37 | 0.29 |
+| Vector (BGE-M3), used now | 0.62 [0.51, 0.72] | 0.88 [0.80, 0.94] | 0.73 | 0.67 |
+| Hybrid of both | 0.48 [0.39, 0.57] | 0.73 [0.64, 0.81] | 0.59 | 0.52 |
 
-Each passage is split into parts of about 120 tokens with a vector each, and its best part decides its score. Before, a passage had one vector and hybrid search was used. What changed on the same questions:
+Each passage is split into parts of about 120 tokens with a vector each, and its best part decides its score. Each part starts with the title of its document and the English name of the scheme, which helps questions in another language.
 
-| Right passage in the top 5 | Before | Now |
+The first version had one vector per passage and used hybrid search. What changed on the same questions:
+
+| Right passage in the top 5 | First version | Now |
 | --- | --- | --- |
-| All test questions | 0.71 | 0.83 |
-| A document in the language of the question has the answer | 0.88 | 0.84 |
-| Only a document in another language has the answer | 0.55 | 0.83 |
+| All test questions | 0.71 | 0.88 |
+| A document in the language of the question has the answer | 0.88 | 0.90 |
+| Only a document in another language has the answer | 0.55 | 0.86 |
 
 Keyword search is off by default because it cannot match a question to a document in another language. The cost is that an abbreviation or code, such as PFMS, can rank lower than it did.
 
@@ -145,6 +147,7 @@ Of the two that did not pass the first check, one answer was incomplete, and one
 
 These numbers are early:
 
+- They are from before the last change to the search, which added scheme names and skipped unreadable tables.
 - There are few questions, and they are the ones used during development. The test questions have not been asked yet.
 - The judge has not been compared with people.
 
