@@ -1,8 +1,17 @@
 import asyncio
+import json
 
 from backend.rag_service.generation.tests.fakes import FakeModel, FakeSearcher, chunk
 from backend.rag_service.retrieval.models import Chunk
-from eval.answer_eval import RecordingSearcher, Scored, answer_language, report, rounds, score
+from eval.answer_eval import (
+    RecordingSearcher,
+    Scored,
+    answer_language,
+    details,
+    report,
+    rounds,
+    score,
+)
 from eval.questions import LANGUAGES, Fact
 
 RIGHT = chunk("The farmer gets ₹6,000 a year.").model_copy(update={"id": "right"})
@@ -34,9 +43,14 @@ UNANSWERABLE = fact(
 
 
 def scored(
-    asked: Fact, answer: str, verdict: str = "right", chunks: tuple[Chunk, ...] = (OTHER, RIGHT)
+    asked: Fact,
+    answer: str,
+    verdict: str = "right",
+    chunks: tuple[Chunk, ...] = (OTHER, RIGHT),
+    unbacked: tuple[str, ...] = (),
 ) -> tuple[Scored, FakeModel]:
-    judge = FakeModel(f'```json\n{{"reason": "r", "verdict": "{verdict}", "supported": true}}\n```')
+    reply = json.dumps({"reason": "r", "unbacked": unbacked, "verdict": verdict})
+    judge = FakeModel(f"```json\n{reply}\n```")
     searcher = RecordingSearcher(FakeSearcher(chunks))
     row = score(asked, "en", searcher, FakeModel(answer), judge, {"right"})
     return asyncio.run(row), judge
@@ -55,6 +69,14 @@ def test_a_wrong_citation_is_noticed() -> None:
     row, _ = scored(fact(), "₹6,000 a year [1].")
 
     assert row.reached and not row.cites_evidence
+
+
+def test_a_right_answer_can_hold_a_claim_that_is_not_in_the_passages() -> None:
+    row, _ = scored(fact(), "₹6,000 a year [2]. It never ends.", unbacked=("It never ends.",))
+
+    assert row.good and not row.judgement.supported
+    assert "| All claims are in the cited passages | 0.00" in report([row])
+    assert "Not in the passages: It never ends." in details(row)
 
 
 def test_no_answer_is_good_only_when_the_documents_do_not_say() -> None:

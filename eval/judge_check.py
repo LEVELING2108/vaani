@@ -2,9 +2,11 @@
 
 import asyncio
 import tomllib
+from collections import defaultdict
 from pathlib import Path
+from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, ValidationError
 from qdrant_client import QdrantClient
 
 from backend.rag_service.config import Settings
@@ -21,6 +23,8 @@ CASES = Path("eval/dataset/judge_cases.toml")
 class Case(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
+    kind: Literal["addition", "detail", "basic"]
+    fresh: bool = False
     fact: str
     language: Language
     answer: str
@@ -41,22 +45,34 @@ async def main() -> None:
     evidence = find_answers(list(facts.values()), chunks)
     model = judge_model(settings, REPLIES, longest_wait=DAY)
 
-    agreed = 0
-    cases = load_cases()
-    for case in cases:
+    verdicts: dict[str, list[bool]] = defaultdict(list)
+    backing: dict[str, list[bool]] = defaultdict(list)
+    for case in load_cases():
         wording = facts[case.fact].wording(case.language)
         passages = [
             numbered_passage(1, chunk) for chunk in chunks if chunk.id in evidence[case.fact]
         ][:1]
-        result = await judge(model, wording.question, wording.answer, case.answer, passages)
+        group = f"{case.kind}, fresh" if case.fresh else case.kind
+        try:
+            result = await judge(model, wording.question, wording.answer, case.answer, passages)
+        except ValidationError:
+            verdicts[group].append(False)
+            backing[group].append(False)
+            print(f"DIFF {case.fact} ({case.language}): the reply could not be read", flush=True)
+            continue
+        verdicts[group].append(result.verdict == case.verdict)
+        if case.supported is not None:
+            backing[group].append(result.supported == case.supported)
         same = result.verdict == case.verdict and case.supported in (None, result.supported)
-        agreed += same
         print(
             f"{'ok  ' if same else 'DIFF'} {case.fact} ({case.language}): "
-            f"{result.verdict}, supported {result.supported}. {result.reason}",
+            f"{result.verdict}, unbacked {result.unbacked}. {result.reason}",
             flush=True,
         )
-    print(f"\nThe judge agrees on {agreed} of {len(cases)} cases.")
+    print("\n| Cases | Verdict is right | Right about unbacked claims |\n| --- | --- | --- |")
+    for name, right in verdicts.items():
+        noticed = backing[name]
+        print(f"| {name} | {sum(right)} of {len(right)} | {sum(noticed)} of {len(noticed)} |")
 
 
 if __name__ == "__main__":

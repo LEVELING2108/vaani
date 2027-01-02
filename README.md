@@ -144,8 +144,17 @@ Of the two that did not pass the first check, one answer was incomplete, and one
 These numbers are early:
 
 - There are few questions, and they are the ones used during development. The test questions have not been asked yet.
-- The judge has not been compared with people. On made-up answers with a known verdict it agrees on 21 of 25, see `python -m eval.judge_check`.
-- It misses small additions to a right answer: it noticed 3 of 5 in the made-up ones. It also called all 23 real answers fully backed by their passages, but two had a detail that the passages do not say.
+- The judge has not been compared with people.
+
+The judge also lists each claim in an answer that the passages do not say. `python -m eval.judge_check` tries it on 34 made-up answers with a known verdict:
+
+| Made-up answers | Right about unbacked claims | Verdict is right |
+| --- | --- | --- |
+| Right, plus one small claim that the passage does not say | 9 of 10 | 6 of 10 |
+| Right, plus more that the passage does say | 8 of 8 | 8 of 8 |
+| Others, mostly plain mistakes | 10 of 10 | 16 of 16 |
+
+It is not complete on real answers. Of the 23 that made claims, two had a detail that the passages do not say, and it found one of them. An extra claim that contradicts the passage can also make it call a right answer partly right or wrong.
 
 Groq's free plan allows about 50 answers a day. Replies are saved in `data/eval/`, so the same command goes on where it stopped. Add `--keep-going` to wait for the limits instead, and `--rounds 1` to ask each question in one language only.
 
