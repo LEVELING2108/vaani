@@ -31,8 +31,9 @@ def embed_chunks(
     logger.info("%s chunks, %s to embed", len(chunks), len(missing))
 
     for done, chunk in enumerate(missing, start=1):
-        # a part alone may not name its scheme
-        parts = [f"{chunk.title}\n{part}" for part in split(chunk)]
+        # A part alone may not name its scheme. The title does, but in the language of the
+        # document, and the scheme is always in English.
+        parts = [f"{chunk.scheme}\n{chunk.title}\n{part}" for part in split(chunk)]
         known[chunk.id] = np.stack([embedder.embed(part) for part in parts])
         if done % SAVE_EVERY == 0:
             _save(path, settings, known)

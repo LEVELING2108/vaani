@@ -43,6 +43,9 @@ class ManifestEntry(BaseModel):
     published: date | None = None
     # leave out everything from this line on, such as tables of state budgets
     stop_at: str | None = None
+    # first and last page of a part of a PDF to leave out, such as drawn tables that OCR
+    # cannot read: they answer nothing, but still match questions about the scheme
+    skip_pages: tuple[int, int] | None = None
     # holds the official list of who can and cannot get the benefit
     eligibility_rules: bool = False
 
@@ -59,6 +62,8 @@ def _load(entry: ManifestEntry, processed_dir: Path) -> Document:
     content = (processed_dir / entry.file).read_text(encoding="utf-8")
 
     if entry.file.startswith("pib/"):
+        if entry.skip_pages is not None:
+            raise ValueError(f"document {entry.id}: skip_pages only works for PDFs")
         release = Release.model_validate_json(content)
         return Document(
             id=entry.id,
@@ -76,6 +81,7 @@ def _load(entry: ManifestEntry, processed_dir: Path) -> Document:
     if entry.stop_at is not None:
         raise ValueError(f"document {entry.id}: stop_at only works for press releases")
     pdf = PdfDocument.model_validate_json(content)
+    skipped = _skipped(entry, pdf)
     return Document(
         id=entry.id,
         title=entry.title,
@@ -87,8 +93,19 @@ def _load(entry: ManifestEntry, processed_dir: Path) -> Document:
         pages=[
             Page(number=page.number, text=page.text, numbers_to_review=len(page.needs_review))
             for page in pdf.pages
+            if page.number not in skipped
         ],
     )
+
+
+def _skipped(entry: ManifestEntry, pdf: PdfDocument) -> set[int]:
+    if entry.skip_pages is None:
+        return set()
+    first, last = entry.skip_pages
+    skipped = set(range(first, last + 1))
+    if not skipped or not skipped < {page.number for page in pdf.pages}:
+        raise ValueError(f"document {entry.id} has no pages {first} to {last} to skip")
+    return skipped
 
 
 def _text_before(text: str, stop_at: str | None) -> str:
