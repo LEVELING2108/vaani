@@ -116,9 +116,10 @@ def _build(
 ) -> Chunk:
     text = " ".join(piece.text for piece in pieces)
     pages = {piece.page for piece in pieces}
+    content = f"{document.id}\n{position}\n{document.scheme}\n{document.title}\n{text}"
     return Chunk(
         # the same content always gets the same id, so unchanged chunks are recognised
-        id=str(uuid.uuid5(CHUNK_NAMESPACE, f"{document.id}\n{position}\n{document.title}\n{text}")),
+        id=str(uuid.uuid5(CHUNK_NAMESPACE, content)),
         document_id=document.id,
         title=document.title,
         scheme=document.scheme,

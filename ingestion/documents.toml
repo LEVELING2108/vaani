@@ -90,6 +90,8 @@ scheme = "Micro irrigation, Maharashtra"
 title = "नानाजी देशमुख कृषि संजीवनी प्रकल्प: सूक्ष्म सिंचन मार्गदर्शक सूचना"
 source_url = "https://mahapocra.gov.in/documents/Micro_Irrigation_Guideline_NDKSP.pdf"
 published = 2025-10-28
+# Annexes IV to IX: lists of pipes and valves, in tables that OCR cannot read
+skip_pages = [28, 39]
 
 [[document]]
 id = "pib-2010184"

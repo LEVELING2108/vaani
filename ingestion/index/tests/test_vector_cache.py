@@ -44,7 +44,7 @@ def test_only_new_chunks_are_embedded(tmp_path: Path) -> None:
 
     second = embed_chunks(make_chunks("one", "three", "seventeen"), words, embedder, path, "model")
 
-    assert embedder.texts == ["T\none.", "T\nthree.", "T\nseventeen."]
+    assert embedder.texts == ["S\nT\none.", "S\nT\nthree.", "S\nT\nseventeen."]
     assert [v.tolist() for v in second[:2]] == [v.tolist() for v in first]
 
 

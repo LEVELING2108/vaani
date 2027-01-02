@@ -33,7 +33,7 @@ def main() -> None:
         lambda chunk: split_for_search(chunk.text, count_tokens, PIECE_TOKENS),
         embedder,
         args.data_dir / "index" / "vectors.npz",
-        f"{MODEL_ID}/{PIECE_TOKENS} tokens",
+        f"{MODEL_ID}/{PIECE_TOKENS} tokens/scheme, title",
     )
     if args.embed_only:
         return

@@ -65,7 +65,7 @@ The text inside Hindi and Marathi PDFs is often wrong even when the page looks r
 
 ## Search
 
-List the documents to index in `ingestion/documents.toml`. PDFs need a publication date there, press releases bring their own. Then:
+List the documents to index in `ingestion/documents.toml`. PDFs need a publication date there, press releases bring their own. `skip_pages` leaves out part of a PDF, such as drawn tables that OCR cannot read. Then:
 
 ```
 make up
@@ -114,17 +114,19 @@ Results on the 144 answerable test questions, with 95% intervals:
 
 | Search | Right passage first | Right passage in the top 5 | MRR@10 | nDCG@10 |
 | --- | --- | --- | --- | --- |
-| Keyword (BM25) | 0.30 [0.21, 0.40] | 0.47 [0.38, 0.56] | 0.38 | 0.29 |
-| Vector (BGE-M3), used now | 0.63 [0.52, 0.74] | 0.83 [0.74, 0.92] | 0.71 | 0.64 |
-| Hybrid of both | 0.49 [0.41, 0.58] | 0.73 [0.63, 0.82] | 0.59 | 0.51 |
+| Keyword (BM25) | 0.30 [0.21, 0.40] | 0.47 [0.38, 0.56] | 0.37 | 0.29 |
+| Vector (BGE-M3), used now | 0.62 [0.51, 0.72] | 0.88 [0.80, 0.94] | 0.73 | 0.67 |
+| Hybrid of both | 0.48 [0.39, 0.57] | 0.73 [0.64, 0.81] | 0.59 | 0.52 |
 
-Each passage is split into parts of about 120 tokens with a vector each, and its best part decides its score. Before, a passage had one vector and hybrid search was used. What changed on the same questions:
+Each passage is split into parts of about 120 tokens with a vector each, and its best part decides its score. Each part starts with the title of its document and the English name of the scheme, which helps questions in another language.
 
-| Right passage in the top 5 | Before | Now |
+The first version had one vector per passage and used hybrid search. What changed on the same questions:
+
+| Right passage in the top 5 | First version | Now |
 | --- | --- | --- |
-| All test questions | 0.71 | 0.83 |
-| A document in the language of the question has the answer | 0.88 | 0.84 |
-| Only a document in another language has the answer | 0.55 | 0.83 |
+| All test questions | 0.71 | 0.88 |
+| A document in the language of the question has the answer | 0.88 | 0.90 |
+| Only a document in another language has the answer | 0.55 | 0.86 |
 
 Keyword search is off by default because it cannot match a question to a document in another language. The cost is that an abbreviation or code, such as PFMS, can rank lower than it did.
 
@@ -141,7 +143,7 @@ Keyword search is off by default because it cannot match a question to a documen
 | Cites a passage that holds the answer | 21 of 22 | 0.86 to 1.00 |
 | In the language of the question | 29 of 29 | 0.88 to 1.00 |
 
-Of the two that did not pass the first check, one answer was incomplete, and one question was declined because the search did not find the passage.
+Of the two that did not pass the first check, one answer was incomplete, and one question was declined although the right passage was found.
 
 These numbers are early:
 
@@ -156,7 +158,7 @@ The judge also lists each claim in an answer that the passages do not say. `pyth
 | Right, plus more that the passage does say | 8 of 8 | 8 of 8 |
 | Others, mostly plain mistakes | 10 of 10 | 16 of 16 |
 
-It is not complete on real answers. Of the 23 that made claims, two had a detail that the passages do not say, and it found one of them. An extra claim that contradicts the passage can also make it call a right answer partly right or wrong.
+It is not complete on real answers. In an earlier run, two of the 23 answers that made claims had a detail that the passages do not say, and it found one of them. An extra claim that contradicts the passage can also make it call a right answer partly right or wrong.
 
 Groq's free plan allows about 50 answers a day. Replies are saved in `data/eval/`, so the same command goes on where it stopped. Add `--keep-going` to wait for the limits instead, and `--rounds 1` to ask each question in one language only.
 
