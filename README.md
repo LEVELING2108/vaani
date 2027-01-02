@@ -143,11 +143,10 @@ Keyword search is off by default because it cannot match a question to a documen
 | Cites a passage that holds the answer | 21 of 22 | 0.86 to 1.00 |
 | In the language of the question | 29 of 29 | 0.88 to 1.00 |
 
-Of the two that did not pass the first check, one answer was incomplete, and one question was declined because the search did not find the passage.
+Of the two that did not pass the first check, one answer was incomplete, and one question was declined although the right passage was found.
 
 These numbers are early:
 
-- They are from before the last change to the search, which added scheme names and skipped unreadable tables.
 - There are few questions, and they are the ones used during development. The test questions have not been asked yet.
 - The judge has not been compared with people.
 
@@ -159,7 +158,7 @@ The judge also lists each claim in an answer that the passages do not say. `pyth
 | Right, plus more that the passage does say | 8 of 8 | 8 of 8 |
 | Others, mostly plain mistakes | 10 of 10 | 16 of 16 |
 
-It is not complete on real answers. Of the 23 that made claims, two had a detail that the passages do not say, and it found one of them. An extra claim that contradicts the passage can also make it call a right answer partly right or wrong.
+It is not complete on real answers. In an earlier run, two of the 23 answers that made claims had a detail that the passages do not say, and it found one of them. An extra claim that contradicts the passage can also make it call a right answer partly right or wrong.
 
 Groq's free plan allows about 50 answers a day. Replies are saved in `data/eval/`, so the same command goes on where it stopped. Add `--keep-going` to wait for the limits instead, and `--rounds 1` to ask each question in one language only.
 
