@@ -36,7 +36,9 @@ NO_ANSWER_TEXT: dict[Language, str] = {
 
 
 def numbered_passage(number: int, chunk: Chunk) -> str:
-    return f"[{number}] {chunk.title} (published {chunk.published:%d %B %Y})\n{chunk.text}"
+    heading = f"[{number}] {chunk.title} (published {chunk.published:%d %B %Y})"
+    note = f"\nNote: {chunk.note}" if chunk.note else ""
+    return f"{heading}{note}\n{chunk.text}"
 
 
 def build_messages(

@@ -57,6 +57,15 @@ def test_chunk_over_two_pages_keeps_both_page_numbers_and_their_flags() -> None:
     assert result[0].numbers_to_review == 5
 
 
+def test_every_chunk_carries_the_note_and_keeps_its_id() -> None:
+    plain = document("एक दो तीन। चार पाँच छह। सात आठ नौ।")
+    result = chunks(plain.model_copy(update={"note": "also called X"}))
+
+    assert [c.note for c in result] == ["also called X", "also called X"]
+    # the note is not searched, so the saved vectors stay valid
+    assert [c.id for c in result] == [c.id for c in chunks(plain)]
+
+
 def test_ids_stay_the_same_until_the_text_changes() -> None:
     first = chunks(document("एक दो तीन।"))[0].id
 

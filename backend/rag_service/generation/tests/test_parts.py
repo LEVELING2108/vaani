@@ -81,6 +81,15 @@ def test_prompt_numbers_the_passages_and_names_the_language() -> None:
     assert "[1] Scheme (published 27 March 2026)\nfirst\n\n[2] Scheme" in user["content"]
 
 
+def test_prompt_shows_the_note_of_a_document() -> None:
+    passage = chunk("first").model_copy(update={"note": "also called X"})
+
+    user = build_messages("प्रश्न?", [passage, chunk("second")], "mr")[1]["content"]
+
+    assert "[1] Scheme (published 27 March 2026)\nNote: also called X\nfirst\n\n" in user
+    assert user.count("Note:") == 1
+
+
 def test_number_from_the_question_is_not_invented() -> None:
     passages = [chunk("at least 40%")]
 

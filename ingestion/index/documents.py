@@ -29,6 +29,7 @@ class Document(BaseModel):
     source_url: str
     published: date
     eligibility_rules: bool = False
+    note: str | None = None
     pages: list[Page]
 
 
@@ -48,6 +49,9 @@ class ManifestEntry(BaseModel):
     skip_pages: tuple[int, int] | None = None
     # holds the official list of who can and cannot get the benefit
     eligibility_rules: bool = False
+    # shown to the language model with every passage. Only for what the document says itself,
+    # but not in each passage, such as which schemes a common name stands for
+    note: str | None = None
 
 
 def load_documents(manifest: Path, processed_dir: Path) -> list[Document]:
@@ -73,6 +77,7 @@ def _load(entry: ManifestEntry, processed_dir: Path) -> Document:
             source_url=release.source_url,
             published=release.published_at.date(),
             eligibility_rules=entry.eligibility_rules,
+            note=entry.note,
             pages=[Page(number=1, text=_text_before(release.text, entry.stop_at))],
         )
 
@@ -90,6 +95,7 @@ def _load(entry: ManifestEntry, processed_dir: Path) -> Document:
         source_url=entry.source_url,
         published=entry.published,
         eligibility_rules=entry.eligibility_rules,
+        note=entry.note,
         pages=[
             Page(number=page.number, text=page.text, numbers_to_review=len(page.needs_review))
             for page in pdf.pages

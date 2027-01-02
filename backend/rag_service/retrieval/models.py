@@ -22,6 +22,8 @@ class Chunk(BaseModel):
     text: str
     # from a document that holds the official eligibility rules of its scheme
     eligibility_rules: bool = False
+    # what the document says elsewhere and the passage needs to be understood
+    note: str | None = None
     # numbers on these pages that could not be checked against the PDF
     numbers_to_review: int = 0
 

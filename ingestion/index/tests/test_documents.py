@@ -74,6 +74,17 @@ def test_a_press_release_has_no_pages_to_skip(tmp_path: Path) -> None:
         load_documents(manifest(tmp_path, ENTRY + "skip_pages = [1, 1]\n"), tmp_path)
 
 
+@pytest.mark.parametrize("kind", ["release", "pdf"])
+def test_a_note_reaches_the_document(tmp_path: Path, kind: str) -> None:
+    note = 'note = "S is also called T"\n'
+    if kind == "pdf":
+        path = pdf_manifest(tmp_path, PDF_ENTRY + note)
+    else:
+        path = manifest(tmp_path, ENTRY + note)
+
+    assert load_documents(path, tmp_path)[0].note == "S is also called T"
+
+
 def test_repeated_id_is_an_error(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="twice"):
         load_documents(manifest(tmp_path, ENTRY + ENTRY), tmp_path)

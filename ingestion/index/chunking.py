@@ -127,6 +127,7 @@ def _build(
         source_url=document.source_url,
         published=document.published,
         eligibility_rules=document.eligibility_rules,
+        note=document.note,
         first_page=min(pages),
         last_page=max(pages),
         text=text,

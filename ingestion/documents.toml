@@ -58,6 +58,8 @@ scheme = "Sanjay Gandhi Niradhar and Shravanbal pensions, Maharashtra"
 title = "विशेष सहाय्य योजनेच्या निकषात सुधारणा करण्याबाबत"
 source_url = "https://cdn.s3waas.gov.in/s35e388103a391daabe3de1d76a6739ccd/uploads/2026/04/17774602576335.pdf"
 published = 2026-03-27
+# The rules only say "Special Assistance Scheme". Page 1 lists the schemes that this covers.
+note = "In this order, \"विशेष सहाय्य योजना\" (Special Assistance Scheme) is the common name of these schemes: Sanjay Gandhi Niradhar, Shravanbal, and the central Indira Gandhi old age, widow and disability pensions."
 
 [[document]]
 id = "special-assistance-increase-mr"
