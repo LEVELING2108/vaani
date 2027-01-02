@@ -1,6 +1,6 @@
 # Questions about Indian government schemes
 
-261 questions: 87 facts, each asked in English, Hindi and Marathi. 72 facts have an answer in the indexed documents and 15 do not.
+282 questions: 94 facts, each asked in English, Hindi and Marathi. 72 facts have an answer in the indexed documents and 22 do not.
 
 | Type | Facts | What it tests |
 | --- | --- | --- |
@@ -8,7 +8,7 @@
 | `yes_no` | 28 | Someone describes their own case and asks if a rule applies |
 | `latest` | 7 | The answer has changed, so an older rule is wrong |
 | `list` | 3 | Several things that all belong in the answer |
-| `no_answer` | 15 | The documents do not say, so the assistant must not answer |
+| `no_answer` | 22 | The documents do not say, so the assistant must not answer |
 
 ## Format
 

@@ -103,7 +103,7 @@ The question and the passages are sent to Groq. Any OpenAI-compatible API works 
 
 ## Evaluation
 
-`eval/dataset/` has 261 questions: 87 facts, each asked in three languages, with the words in the documents that prove the answer. See its [description](eval/dataset/README.md).
+`eval/dataset/` has 282 questions: 94 facts, each asked in three languages, with the words in the documents that prove the answer. See its [description](eval/dataset/README.md).
 
 ```
 make up

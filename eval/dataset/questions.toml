@@ -1497,3 +1497,89 @@ question = "What is the onion price in the Nashik market today?"
 question = "आज नासिक मंडी में प्याज का भाव क्या है?"
 [fact.mr]
 question = "आज नाशिक बाजारात कांद्याचा भाव काय आहे?"
+
+# Close to what the documents say, so they show a model that fills a gap with a nearby rule
+
+[[fact]]
+id = "no-answer-niradhar-car"
+scheme = "Sanjay Gandhi Niradhar and Shravanbal pensions, Maharashtra"
+type = "no_answer"
+split = "dev"
+[fact.en]
+question = "My family has a car. Can I still get the Sanjay Gandhi Niradhar money?"
+[fact.hi]
+question = "हमारे घर में कार है, क्या मुझे संजय गांधी निराधार योजना का पैसा मिल सकता है?"
+[fact.mr]
+question = "आमच्या घरी चारचाकी आहे, मला संजय गांधी निराधार योजनेचा लाभ मिळेल का?"
+
+[[fact]]
+id = "no-answer-niradhar-disability-percent"
+scheme = "Sanjay Gandhi Niradhar and Shravanbal pensions, Maharashtra"
+type = "no_answer"
+split = "dev"
+[fact.en]
+question = "What percentage of disability do I need for the Sanjay Gandhi Niradhar scheme?"
+[fact.hi]
+question = "संजय गांधी निराधार योजना के लिए कितने प्रतिशत दिव्यांगता होनी चाहिए?"
+[fact.mr]
+question = "संजय गांधी निराधार योजनेसाठी किती टक्के अपंगत्व असावे लागते?"
+
+[[fact]]
+id = "no-answer-wild-animals"
+scheme = "PMFBY"
+type = "no_answer"
+split = "dev"
+[fact.en]
+question = "Wild boars ruined my crop. Does crop insurance pay for that?"
+[fact.hi]
+question = "जंगली सूअरों ने फसल बर्बाद कर दी, क्या फसल बीमा से पैसा मिलेगा?"
+[fact.mr]
+question = "रानडुकरांनी पिकाचे नुकसान केले, पीक विम्यातून भरपाई मिळते का?"
+
+[[fact]]
+id = "no-answer-pm-kisan-heir"
+scheme = "PM-KISAN"
+type = "no_answer"
+split = "dev"
+[fact.en]
+question = "My father was getting PM-KISAN and has died. How do I get the instalments in my name?"
+[fact.hi]
+question = "मेरे पिता को पीएम किसान की किस्त मिलती थी, उनकी मृत्यु हो गई। अब किस्त मेरे नाम पर कैसे आएगी?"
+[fact.mr]
+question = "माझ्या वडिलांना पीएम किसानचा हप्ता मिळत होता, त्यांचे निधन झाले. आता हप्ता माझ्या नावावर कसा येईल?"
+
+[[fact]]
+id = "no-answer-sell-house"
+scheme = "PMAY-G"
+type = "no_answer"
+split = "dev"
+[fact.en]
+question = "After how many years can I sell the house I built with PM Awas Gramin money?"
+[fact.hi]
+question = "पीएम आवास ग्रामीण से बना घर कितने साल बाद बेच सकते हैं?"
+[fact.mr]
+question = "पीएम आवास ग्रामीणमधून बांधलेले घर किती वर्षांनी विकता येते?"
+
+[[fact]]
+id = "no-answer-solar-pump"
+scheme = "Micro irrigation, Maharashtra"
+type = "no_answer"
+split = "dev"
+[fact.en]
+question = "How much subsidy does Maharashtra give for a solar pump?"
+[fact.hi]
+question = "महाराष्ट्र में सोलर पंप पर कितना अनुदान मिलता है?"
+[fact.mr]
+question = "महाराष्ट्रात सोलर पंपासाठी किती अनुदान मिळते?"
+
+[[fact]]
+id = "no-answer-fish-seed"
+scheme = "Group farm pond, Maharashtra"
+type = "no_answer"
+split = "dev"
+[fact.en]
+question = "How much money do I get to buy young fish for my farm pond in Maharashtra?"
+[fact.hi]
+question = "महाराष्ट्र में खेत तालाब में मछली के बीज डालने के लिए कितने पैसे मिलते हैं?"
+[fact.mr]
+question = "शेततळ्यात मत्स्यबीज सोडण्यासाठी किती पैसे मिळतात?"
